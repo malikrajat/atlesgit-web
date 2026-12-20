@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+out/
+
+# Local QA screenshots and reports
+.qa/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+*.tsbuildinfo
+
+# Environment and local configuration
+# Keep .env.example committed; ignore machine-specific overrides and secrets.
+.env
+.env.*
+!.env.example
+.dev.vars
+*.local
+
+# Temporary backups / editor files
+site.config.backup.json
+*.bak
+*.tmp
+*.swp
+*.swo
+*~
+
+# Local scratch and binary installers (never publish)
+/.tmp/
+*.exe
+*.msi
+*.deb
+*.rpm
+*.AppImage
+*.dmg
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json

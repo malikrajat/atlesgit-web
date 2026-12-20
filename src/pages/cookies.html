@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "Cookies & Browser Storage — AtlasGit",
+  "description": "AtlasGit uses no first-party cookies or tracking. See the two local preferences the site stores, plus how the contact page's Web3Forms and hCaptcha services handle data.",
+  "nav": "cookies",
+  "order": 21,
+  "changefreq": "yearly",
+  "priority": 0.25,
+  "keywords": "AtlasGit cookies, AtlasGit local storage, no tracking cookies, no telemetry, local-first, privacy preferences",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Cookies and storage",
+      "url": "{{SITE_URL}}/cookies",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cookies & storage",
+          "item": "{{SITE_URL}}/cookies"
+        }
+      ]
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-cookies">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Cookies &amp; storage</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--green">Trust · Local-first</p>
+      <h1 id="page-title">Cookies &amp; browser storage</h1>
+      <p class="lead"><strong>No first-party cookies. No tracking.</strong> The site’s own pages are self-hosted; the only third-party script is the Web3Forms hCaptcha check on the contact page. Otherwise, two small on-device preferences remember whether you paused motion or closed the announcement, keeping with AtlasGit’s local-first approach.</p>
+      <div class="page-hero__meta">
+        <span class="chip">0 first-party cookies</span>
+        <span class="chip">0 trackers</span>
+        <span class="chip">0 telemetry</span>
+        <span class="chip">Updated: 20 December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-page">
+      <article class="prose">
+        <h2>Cookies</h2>
+        <p>This website’s own code does not set or read any HTTP cookies. There are no first-party analytics, advertising or cross-site tracking cookies. The <a href="/contact">contact page</a> loads Web3Forms and hCaptcha to protect the message form; hCaptcha (Intuition Machines, Inc.) may set its own third-party cookies or browser storage and processes interaction data under its <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer">terms</a>.</p>
+
+        <h2>Local storage used by this website</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Key</th><th>Purpose</th><th>Values</th><th>Expires</th></tr></thead>
+            <tbody>
+              <tr><td><code>atlasgit-motion</code></td><td>Remembers whether you paused or enabled background motion. When unset, the site follows your system <code>prefers-reduced-motion</code> setting.</td><td><code>on</code> or <code>off</code></td><td>Until you clear site data or press a motion toggle again</td></tr>
+              <tr><td><code>atlasgit-announcement-dismissed</code></td><td>Remembers that you dismissed the announcement bar so it does not reappear on your next visit.</td><td><code>off</code></td><td>Until you clear site data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These values are stored only in your browser and are never transmitted to this site or any third party. If your browser blocks local storage, the site still works; preferences simply reset on each visit.</p>
+        <p>On the contact page, the hCaptcha service loaded by Web3Forms may also store its own third-party cookies or browser-storage values under its own keys or domain. Those are controlled by hCaptcha and are not read by this site’s code.</p>
+
+        <h2>What this website does not load</h2>
+        <ul>
+          <li>No Google Analytics, AdSense or other analytics or advertising scripts.</li>
+          <li>No embedded YouTube, social feeds, maps or comment systems.</li>
+          <li>No external font or CDN requests — fonts and images are self-hosted.</li>
+        </ul>
+        <p>The only third-party runtime script is the Web3Forms client and hCaptcha check on the contact page. Every other page runs only self-hosted assets.</p>
+
+        <h2>AtlasGit desktop app</h2>
+        <p>The desktop application does not use a browser for web browsing or cookies. It stores profiles, preferences, repository metadata, layout, AI usage and logs locally in SQLite and log files, and on Windows stores secrets encrypted with DPAPI. See the <a href="/privacy">Privacy policy</a> for the full description of local data and network requests.</p>
+
+        <h2>Contact</h2>
+        <p>Questions? Email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!--
+{
+  "title": "Privacy Policy — AtlasGit",
+  "description": "AtlasGit privacy policy: local-first by default, works offline for core Git, zero AtlasGit telemetry, no account and no vendor cloud. How the app and this website handle data.",
+  "nav": "privacy",
+  "order": 20,
+  "changefreq": "yearly",
+  "priority": 0.4,
+  "keywords": "AtlasGit privacy policy, local-first Git workbench, private Git client, offline Git client, no telemetry Git client, AtlasGit data handling",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy policy",
+      "url": "{{SITE_URL}}/privacy",
+      "description": "AtlasGit privacy policy: local-first by default, offline-ready core Git, zero AtlasGit telemetry, no vendor cloud.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy policy",
+          "item": "{{SITE_URL}}/privacy"
+        }
+      ]
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-privacy">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Privacy policy</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--green">Privacy policy</p>
+      <h1 id="page-title">Local-first by default. <span class="gradient-text">Your data stays yours.</span></h1>
+      <p class="lead"><strong>Your repositories stay local by default.</strong> The AtlasGit desktop app is local-first, works offline for core Git workflows, sends zero AtlasGit telemetry and requires no account. This website does not track you either. Network access is used for features you configure, plus configurable update checks against GitHub Releases and optional background fetch. Here is exactly how data is handled, in plain language.</p>
+      <div class="page-hero__meta">
+        <span class="chip">Local-first</span>
+        <span class="chip">Works offline</span>
+        <span class="chip">0 AtlasGit telemetry</span>
+        <span class="chip">No account</span>
+        <span class="chip">No vendor cloud</span>
+        <span class="chip">Updated: 20 December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="promise-grid reveal" aria-label="AtlasGit privacy commitments at a glance">
+        <article class="promise-card">
+          <span class="promise-card__num">Local</span>
+          <strong>Local-first by default</strong>
+          <span>Repositories, commits, diffs, keys, settings and logs stay on your machine — not in a vendor cloud.</span>
+        </article>
+        <article class="promise-card">
+          <span class="promise-card__num">0</span>
+          <strong>Telemetry &amp; tracking</strong>
+          <span>No analytics SDK, crash reporter, ads or usage pings — in the desktop app or in this website’s own code. No first-party cookies or tracking.</span>
+        </article>
+        <article class="promise-card">
+          <span class="promise-card__num">Offline</span>
+          <strong>Ready when you are</strong>
+          <span>Core Git workflows — Lane map, staging, commits, Conflict Studio, rebase — work with no internet connection and no login.</span>
+        </article>
+        <article class="promise-card">
+          <span class="promise-card__num">0</span>
+          <strong>AtlasGit cloud servers</strong>
+          <span>No proxy, no backend, no middleman. Network requests go to destinations you configure, plus configurable GitHub Releases update checks.</span>
+        </article>
+      </div>
+
+      <div class="legal-page">
+      <article class="prose">
+        <h2>1. Scope</h2>
+        <p>This policy covers the AtlasGit website at <strong>atlesgit.rajatmalik.dev</strong> and the AtlasGit desktop application distributed from the project’s GitHub repository. AtlasGit is an open-source project maintained by Rajat Malik. It is not a hosted service and has no user accounts.</p>
+
+        <h2>2. Core commitments</h2>
+        <ul>
+          <li><strong>Local-first by default.</strong> AtlasGit runs as a local desktop application. Your repositories stay in their own folders, and profiles, preferences, layout, undo journal, AI usage history and logs live in a local SQLite database on your machine. No repository data is uploaded to the AtlasGit project.</li>
+          <li><strong>Offline-ready.</strong> Opening repositories, reading the Lane map, staging, committing, rebasing and resolving conflicts do not need an internet connection or an account. Atlas AI is opt-in, and local runtimes such as Ollama, LM Studio, vLLM and llama.cpp can keep AI requests on your machine or network.</li>
+          <li><strong>No AtlasGit telemetry.</strong> There is no analytics SDK, crash reporter, advertising identifier, usage ping, vendor login or subscription system. No usage data is sent to the project.</li>
+          <li><strong>Network access is limited and documented.</strong> AtlasGit operates no proxy or backend that receives your work. Outbound requests go directly from your machine to the destination you chose. Update checks contact GitHub Releases at launch and periodically by default; you can turn them off in Preferences ▸ General. Optional background fetch contacts only the remotes you add, on the cadence you choose, and is off by default. Other connections are used when you configure or run a network feature — Git remote operations, integration calls, Atlas AI requests you confirm, or your own Team Server.</li>
+        </ul>
+
+        <h2>3. This website</h2>
+        <ul>
+          <li><strong>No analytics or advertising scripts.</strong> The site loads no third-party analytics, advertising, tracking pixels, social widgets or session replay tools. The only third-party runtime script is on the <a href="/contact">contact page</a>, where Web3Forms loads hCaptcha.</li>
+          <li><strong>No first-party cookies.</strong> The site’s own code does not set cookies. It stores two small preference values in your browser’s <code>localStorage</code>: your motion choice (<code>atlasgit-motion</code>) and whether you dismissed the release announcement (<code>atlasgit-announcement-dismissed</code>). These stay on your device and are never sent to us. On the contact page, hCaptcha may set its own third-party cookies or local storage for bot protection. See the <a href="/cookies">Cookies &amp; storage page</a>.</li>
+          <li><strong>Hosting logs.</strong> The site is served as static files by a hosting provider. Like almost any web server, the provider may process standard request data such as IP address, user agent, requested URL and timestamp in its own logs for security and operations. We do not combine that data with anything else or use it to identify visitors.</li>
+          <li><strong>Fonts and assets.</strong> Fonts and images are served from this domain. No remote font or CDN requests are made by the site.</li>
+          <li><strong>Contact form.</strong> The contact form loads Web3Forms’ client script and hCaptcha (provided by Intuition Machines, Inc.) on the <a href="/contact">contact page</a> to render a bot check. When you choose <strong>Send message</strong>, the name, email address, optional phone number, subject, message and hCaptcha response token are sent to <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">Web3Forms</a>, a third-party form relay, which emails the submission to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. hCaptcha analyzes browser and interaction data such as IP address and mouse movements to distinguish people from bots and is governed by hCaptcha’s <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer">terms</a>. Data is sent only when you choose <strong>Send message</strong>. This site does not store the submission; Web3Forms handles it under its own privacy policy. The <strong>Copy message</strong> button works locally in your browser, and you can always email directly instead.</li>
+        </ul>
+
+        <h2>4. The AtlasGit desktop application</h2>
+        <ul>
+          <li><strong>No telemetry or accounts.</strong> AtlasGit contains no analytics SDK, crash reporter, advertising identifier, vendor login or subscription system. No usage data is sent to the project.</li>
+          <li><strong>Local data.</strong> Profiles, preferences, repository paths, layout, undo journal, AI usage history and logs are stored in a local SQLite database and log files in your per-user application-data folder (or the directory set by <code>ATLAS_DATA_DIR</code>). Your Git repositories remain in their own folders.</li>
+          <li><strong>Credential storage.</strong> On Windows, integration tokens, Atlas AI API keys and client secrets are stored only as encrypted Windows DPAPI ciphertext and are excluded from diagnostic exports and logs. Linux CI builds use a local development credential fallback and should be treated as fresh builds; review them before storing production credentials.</li>
+          <li><strong>Network connections.</strong> Update checks contact GitHub Releases at launch and periodically by default (configurable in Preferences ▸ General); no repository data is sent with that request. Optional background fetch, when enabled, contacts your configured remotes and is off by default. Other connections are used for network features you configure: Git remote operations (clone, fetch, pull, push, prune and similar) to the remotes you configured; integration API calls to the Git host, tracker or server whose credentials you added; Atlas AI requests to the provider endpoint you configured, started by your action and confirmation; and connections to a Team Server URL you configure. Requests go directly from your machine to those destinations. The AtlasGit project operates no proxy or backend that receives them.</li>
+          <li><strong>Atlas AI providers.</strong> When you start an Atlas AI action and confirm the send, the relevant prompt context (for example a diff or conflict stages) is sent from your machine to the provider or local endpoint you selected. Secret redaction and confirmation are enabled by default and configurable. The provider’s own privacy policy governs how it handles that request. Local runtimes such as Ollama, LM Studio, vLLM and llama.cpp can keep requests on your machine or network.</li>
+          <li><strong>Optional Team Server.</strong> If you connect to a Team Server, that server is one you or your organization host. It stores organization, membership, Repo Groups, policy, audit and analytics data on your infrastructure under your control.</li>
+          <li><strong>Platforms.</strong> AtlasGit currently ships for Windows and Linux. macOS is not currently available because the single developer has no Apple hardware or notarization setup.</li>
+        </ul>
+
+        <h2>5. Third-party services and links</h2>
+        <p>The AtlasGit application bundles open-source libraries under their own licenses; the repository’s <code>THIRD_PARTY_NOTICES.md</code> lists dependencies, and the self-hosted fonts on this site are distributed under the SIL Open Font License 1.1 (see the <a href="/terms#third-party">third-party notices</a>). Git hosting providers, issue trackers, AI providers, GitHub Releases and linked websites are operated by third parties and governed by their own terms and privacy policies. This site links to them but does not embed tracking content from them. Contact-form submissions are relayed by Web3Forms, and the contact page’s captcha is provided by hCaptcha, as described in section 3.</p>
+
+        <h2>6. Children’s privacy</h2>
+        <p>AtlasGit is a developer tool not directed at children under 13. We do not knowingly collect personal information from anyone through the website or the app.</p>
+
+        <h2>7. Security</h2>
+        <p>We work to keep the project and its releases trustworthy: on Windows, secrets are encrypted with DPAPI, Git commands are spawned without a shell, and update downloads can be verified against SHA-256 checksums. No software is perfectly secure. Please report suspected vulnerabilities privately to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> before disclosing them publicly.</p>
+
+        <h2>8. Changes to this policy</h2>
+        <p>If this policy changes, the updated date at the top of this page will change and the revision will be visible in the public repository history. Material changes will be reflected in the app’s release notes where relevant.</p>
+
+        <h2>9. Contact</h2>
+        <p>Questions about privacy can be sent to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> or through the <a href="/contact">contact page</a>.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

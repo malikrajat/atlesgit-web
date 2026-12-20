@@ -1,0 +1,396 @@
+<!--
+{
+  "title": "Download AtlasGit — Visual Git Workbench for Windows & Linux",
+  "description": "Download AtlasGit, the free, open-source, local-first visual Git workbench for Windows 10/11 and Linux x64. Core Git works offline, zero AtlasGit telemetry, no account. View SHA-256 checksums and install steps.",
+  "nav": "download",
+  "order": 4,
+  "changefreq": "weekly",
+  "priority": 0.95,
+  "keywords": "download AtlasGit, AtlasGit installer, local-first Git client download, offline Git client, open source Git GUI Windows, Linux Git client, AtlasGit release, SHA-256 checksum, NSIS installer, AppImage, DEB, RPM",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Windows SmartScreen warn me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The installers are not yet commercially code-signed, so SmartScreen has no publisher reputation to show. Verify the SHA-256 checksum first, confirm the file came from the official GitHub release, and then choose More info → Run anyway if you are comfortable proceeding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account to download or use AtlasGit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no sign-up, no license key and no trial. Git hosting integrations use your own tokens; Atlas AI uses your own provider key or a local model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which file should I pick on Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AppImage is the most portable. Choose DEB for Debian, Ubuntu or Mint, or RPM for Fedora, RHEL, Rocky, Alma or openSUSE. Each Linux package is built by CI from the release tag and should be treated as a fresh CI build."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a macOS build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AtlasGit is currently available for Windows and Linux only. It is maintained by one developer who does not have Apple hardware or a notarization setup, so no macOS package is built or offered."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AtlasGit",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux",
+      "url": "{{SITE_URL}}/download",
+      "downloadUrl": "{{DOWNLOAD_URL}}",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "fileSize": "{{DOWNLOAD_SIZE}}",
+      "author": {
+        "@type": "Person",
+        "name": "Rajat Malik",
+        "url": "https://rajatmalik.dev/"
+      },
+      "@id": "{{SITE_URL}}/#software",
+      "screenshot": [
+        "{{SITE_URL}}/assets/img/screenshots/lane-map.webp",
+        "{{SITE_URL}}/assets/img/screenshots/conflict-studio.webp",
+        "{{SITE_URL}}/assets/img/screenshots/ai-provider-catalog.webp"
+      ],
+      "softwareHelp": "{{SITE_URL}}/guide",
+      "releaseNotes": "{{SITE_URL}}/changelog",
+      "datePublished": "{{RELEASE_DATE}}",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Rajat Malik",
+        "url": "https://rajatmalik.dev/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Download",
+          "item": "{{SITE_URL}}/download"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Install AtlasGit on Windows",
+      "description": "Download, verify the checksum and install the AtlasGit Windows x64 desktop app.",
+      "totalTime": "PT5M",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Windows 10 or 11 x64"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Git CLI"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Download the installer",
+          "text": "Download the Windows x64 .exe installer from the official AtlasGit GitHub release.",
+          "url": "{{SITE_URL}}/download#windows"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Verify the checksum",
+          "text": "Run Get-FileHash -Algorithm SHA256 in PowerShell and compare the result with the official SHA-256 shown on the download page.",
+          "url": "{{SITE_URL}}/download#verify"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Run the setup wizard",
+          "text": "Run the NSIS installer. It installs AtlasGit per-user, adds shortcuts and ensures the WebView2 runtime is available.",
+          "url": "{{SITE_URL}}/download#windows"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Open a repository",
+          "text": "Launch AtlasGit, press Ctrl+O to open a local repository, Ctrl+N to clone one, or Ctrl+I to initialize a new repository.",
+          "url": "{{SITE_URL}}/download#first-run"
+        }
+      ]
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-download">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Download</span></li>
+        </ol>
+      </nav>
+      <div class="download-hero">
+        <div>
+          <p class="eyebrow eyebrow--green">Local-first · 0 AtlasGit telemetry · Free forever</p>
+          <h1 id="page-title">Download <span class="gradient-text">AtlasGit.</span></h1>
+          <p class="lead">Pick the build for your machine. Every release is the complete, <strong>local-first</strong>, offline-ready visual Git workbench that runs core Git on your own computer — real Git execution, Lane map, Conflict Studio, interactive rebase, Atlas AI on your own key and Agent Sessions. No AtlasGit account, no telemetry, no trial and no locked tier.</p>
+          <div class="page-hero__meta">
+            <span>Local-first · Works offline</span><span class="dot"></span>
+            <span>0 AtlasGit telemetry</span><span class="dot"></span>
+            <span>Released <span data-release-date>{{RELEASE_DATE_LONG}}</span></span><span class="dot"></span>
+            <span>{{ASSET_COUNT}} platform packages</span><span class="dot"></span>
+            <a href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+          <div class="btn-row page-hero__actions">
+            <a class="btn btn-primary btn-lg" href="{{DOWNLOAD_URL}}" data-download-primary>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17.5V20h16v-2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#downloads">All packages</a>
+            <a class="btn btn-ghost btn-lg" href="/guide#install">Read the guide</a>
+          </div>
+          <p class="page-hero__fine"><strong>Windows x64 installer is packaged locally. Linux x64 packages are CI builds.</strong> macOS is not currently available — AtlasGit is maintained by one developer without Apple hardware or notarization.</p>
+        </div>
+
+        <aside class="download-card" aria-label="Download details">
+          <div class="download-card__os">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 5.5 10.5 4.5v6.8H3.5V5.5ZM11.8 4.3 20.5 3v8.3h-8.7V4.3ZM3.5 12.6h7v6.9l-7-1V12.6ZM11.8 12.6h8.7V21l-8.7-1.3v-7.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>Latest release · Windows &amp; Linux</span>
+          </div>
+          <dl class="download-meta">
+            <div><dt>Released</dt><dd data-release-date>{{RELEASE_DATE}}</dd></div>
+            <div><dt>License</dt><dd>MIT · open source</dd></div>
+            <div><dt>Account</dt><dd>Not required</dd></div>
+            <div><dt>Data</dt><dd>Local-first by default</dd></div>
+            <div><dt>Telemetry</dt><dd>0 AtlasGit events</dd></div>
+            <div><dt>Offline use</dt><dd>Core Git ready</dd></div>
+          </dl>
+          <p class="download-card__promise"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.8 7.6 7 9 4.2-1.4 7-4.8 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><strong>Repository data stays local</strong> by default. Core Git works offline · 0 AtlasGit telemetry · No AtlasGit cloud.</span></p>
+          <div class="checksum">
+            <div class="checksum-head">
+              <p>Windows installer SHA-256</p>
+              <button type="button" class="copy-btn" data-copy-text="{{DOWNLOAD_SHA256}}">Copy hash</button>
+            </div>
+            <code>{{DOWNLOAD_SHA256}}</code>
+          </div>
+          <a class="btn btn-primary btn-block" href="{{DOWNLOAD_URL}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17.5V20h16v-2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download for Windows <span aria-hidden="true">·</span> {{DOWNLOAD_SIZE}}
+          </a>
+          <p class="page-hero__fine" style="margin-top:0.75rem">Size {{DOWNLOAD_SIZE}} · Windows 10/11 x64. Builds are not yet commercially code-signed, so SmartScreen may ask for confirmation. Verify the SHA-256 checksum before running any installer. <a href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">View all release assets on GitHub ↗</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="downloads" aria-labelledby="downloads-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__copy">
+          <p class="eyebrow">All release packages</p>
+          <h2 id="downloads-title">Pick the build for your machine.</h2>
+          <p style="margin-top:0.9rem;color:var(--muted);font-size:0.9rem;line-height:1.7;max-width:720px">Files are attached to the official <a href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">AtlasGit GitHub release</a>. The desktop app is the same Tauri 2 + Rust + React codebase across supported platforms; packaging and OS-specific credential storage differ. macOS packages are not offered.</p>
+        </div>
+      </div>
+
+      <!-- @release-cards -->
+
+      <div class="note" style="margin-top:1.5rem">
+        <strong>Build status &amp; checksums:</strong> the Windows x64 NSIS installer is packaged locally and its SHA-256 is shown on this page. Linux x64 AppImage, DEB and RPM packages are built by the <code>Build &amp; Release</code> GitHub Actions workflow and should be treated as fresh CI builds; their sizes and checksums are published with the release in <code>SHA256SUMS.txt</code>. If a Linux asset is not yet attached, run the workflow or <a href="#build">build from source</a>. macOS is not built or offered.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Install and verify AtlasGit">
+    <div class="container">
+      <div class="docs-layout">
+        <aside class="docs-toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#downloads">Download packages</a></li>
+            <li><a href="#install">Install by platform</a></li>
+            <li><a href="#verify">Verify the download</a></li>
+            <li><a href="#requirements">System requirements</a></li>
+            <li><a href="#first-run">What to try first</a></li>
+            <li><a href="#storage">Where your data lives</a></li>
+            <li><a href="#updates">Update checks</a></li>
+            <li><a href="#build">Build from source</a></li>
+            <li><a href="#download-faq">Download FAQ</a></li>
+          </ol>
+          <div class="toc-cta">
+            <a class="btn btn-primary btn-sm btn-block" href="{{DOWNLOAD_URL}}">Download AtlasGit</a>
+          </div>
+        </aside>
+
+        <article class="prose">
+          <h2 id="install" class="guide-section">Install AtlasGit</h2>
+          <p>AtlasGit ships native packages for Windows and Linux. All of them include the complete Git workflow, Conflict Studio, Atlas AI panel and Agent Sessions.</p>
+
+          <h3 id="windows">Windows 10 &amp; 11 (x64)</h3>
+          <ol class="steps">
+            <li><div><strong>Download the installer</strong>Use the <a href="{{WINDOWS_URL}}">Windows .exe download</a> ({{WINDOWS_SIZE}}) or pick an asset from the <a href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">GitHub release</a>.</div></li>
+            <li><div><strong>Verify the checksum</strong>Run the PowerShell command in <a href="#verify">Verify the download</a> and compare the result with the SHA-256 shown above.</div></li>
+            <li><div><strong>Run the setup wizard</strong>Double-click the installer. The per-user NSIS setup installs AtlasGit, adds Start Menu and optional Desktop shortcuts, and ensures the WebView2 runtime is available.</div></li>
+            <li><div><strong>Launch and open a repository</strong>Use <kbd>Ctrl+O</kbd> to open an existing Git repository, <kbd>Ctrl+N</kbd> to clone, or <kbd>Ctrl+I</kbd> to initialize a new one. Git must be installed and available on <code>PATH</code>, or configured in Preferences ▸ General.</div></li>
+          </ol>
+
+          <h3 id="linux">Linux x64 (AppImage, DEB, RPM)</h3>
+          <ol class="steps">
+            <li><div><strong>Choose a format</strong><code>atlasgit_*.AppImage</code> runs on most distributions. The DEB fits Debian, Ubuntu and Mint; the RPM fits Fedora, RHEL, Rocky, Alma and openSUSE. These packages are fresh CI builds.</div></li>
+            <li><div><strong>Run the AppImage</strong><pre><code>chmod +x atlasgit_*.AppImage
+./atlasgit_*.AppImage</code></pre></div></li>
+            <li><div><strong>Or install the native package</strong><pre><code>sudo apt install ./atlasgit_*.deb
+sudo dnf install ./atlasgit-*.rpm</code></pre></div></li>
+            <li><div><strong>WebKitGTK runtime</strong>Linux builds target Tauri 2 with WebKitGTK 4.1; install your distribution’s <code>webkit2gtk-4.1</code> package if it is not already present.</div></li>
+            <li><div><strong>Credential storage note</strong>Windows DPAPI is the production credential vault. Linux CI builds use a local development fallback for stored tokens and should be reviewed and tested on your distribution before you rely on them for production credentials.</div></li>
+          </ol>
+
+          <div class="note note--amber">
+            <strong>Platform note:</strong> macOS is not currently available. AtlasGit is maintained by a single developer who does not have Apple hardware or a notarization setup, so no macOS package is built or offered.
+          </div>
+
+          <div class="note note--amber">
+            <strong>Unsigned-build notice:</strong> installers are not yet signed with a commercial certificate. Windows may show “Windows protected your PC”. Only choose <strong>More info → Run anyway</strong> after verifying the SHA-256 checksum and confirming the file came from the official GitHub release.
+          </div>
+
+          <h2 id="verify" class="guide-section">Verify the download</h2>
+          <p>Compare the SHA-256 hash of your downloaded file with the official checksum for that asset. The Windows hash is shown in the hero card and below; every release also ships a <code>SHA256SUMS.txt</code> generated by the release workflow.</p>
+          <pre><code># Windows PowerShell
+Get-FileHash .\atlasgit_*_x64-setup.exe -Algorithm SHA256
+
+# Linux
+sha256sum atlasgit_*.AppImage</code></pre>
+          <div class="checksum">
+            <div class="checksum-head">
+              <p>Windows installer SHA-256 · {{DOWNLOAD_SIZE}}</p>
+              <button type="button" class="copy-btn" data-copy-text="{{DOWNLOAD_SHA256}}">Copy SHA-256</button>
+            </div>
+            <code>{{DOWNLOAD_SHA256}}</code>
+          </div>
+          <p>To explore the exact files attached to the release, including sizes and workflow-generated checksums, visit the <a href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">GitHub release page</a>.</p>
+
+          <h2 id="requirements" class="guide-section">System requirements</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Platform</th><th>Architecture</th><th>Runtime</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Windows 10 / 11</strong></td><td>x64</td><td>WebView2 (bundled bootstrapper)</td><td>Locally packaged target. DPAPI-encrypted credential vault. Git CLI required.</td></tr>
+                <tr><td><strong>Linux</strong></td><td>x64</td><td>WebKitGTK 4.1</td><td>AppImage, DEB and RPM built by CI. Local development credential fallback. System Git CLI required.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>AtlasGit does not bundle Node.js or Electron. The release Windows app runs with roughly a 30 MB working set, excluding the OS-managed WebView2 helper processes. You need <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Git</a> installed, plus your normal SSH keys or credential manager for remote operations.</p>
+
+          <h2 id="first-run" class="guide-section">What to try first</h2>
+          <ol class="steps">
+            <li><div><strong>Open or clone a repository</strong>Press <kbd>Ctrl+O</kbd> to open a local repository, <kbd>Ctrl+N</kbd> to clone one over HTTPS or SSH, or <kbd>Ctrl+I</kbd> to initialize a new one with optional templates and LFS.</div></li>
+            <li><div><strong>Take the repository tour</strong>Select a commit in the Lane map to see details and changed files. Use <kbd>Ctrl+P</kbd> to open the command palette for any action.</div></li>
+            <li><div><strong>Resolve a conflict</strong>The next time a merge, rebase, cherry-pick or revert conflicts, open Conflict Studio from the banner or right panel to see Current, Base, Incoming and Output.</div></li>
+            <li><div><strong>Connect Atlas AI — only if you want it</strong>Open <strong>Preferences ▸ Atlas AI</strong>, add a provider from 36 built-in presets, paste your own API key, test the connection and save. Nothing is sent until you start an Atlas AI action and confirm the send.</div></li>
+            <li><div><strong>Try an Agent Session</strong>Switch the left panel to <strong>Agents</strong> and start a session to create an isolated worktree and branch with its own terminal.</div></li>
+          </ol>
+          <p>For detailed walkthroughs, shortcuts and troubleshooting, read the <a href="/guide">AtlasGit user guide</a>.</p>
+
+          <h2 id="storage" class="guide-section">Where your data lives</h2>
+          <p>AtlasGit keeps your data in your per-user application-data folder (the Tauri app-data directory for <code>dev.atlasgit.desktop</code>). You can override it with the <code>ATLAS_DATA_DIR</code> environment variable.</p>
+          <ul>
+            <li><code>atlasgit.db</code> — SQLite database with profiles, preferences, repositories, saved layout, undo journal, AI usage history and encrypted credential rows.</li>
+            <li><code>logs/atlasgit.log</code> — local diagnostic log file, copyable from Preferences ▸ Logs &amp; Support.</li>
+            <li><code>worktrees/</code> — root directory for Agent Session worktrees.</li>
+            <li>Credential values — on Windows, tokens, API keys and client secrets are stored as DPAPI ciphertext; exports never include secrets.</li>
+          </ul>
+          <p>Nothing is uploaded to an AtlasGit server because there is no AtlasGit server. Git operations use your configured remotes, Atlas AI requests go directly to your configured provider, and the optional Team Server is one you host yourself.</p>
+
+          <h2 id="updates" class="guide-section">Update checks</h2>
+          <p>AtlasGit checks GitHub Releases on startup (after a short delay) and every six hours by default. You can turn automatic checks off in <strong>Preferences ▸ General</strong>, or check manually from Help ▸ Check for Updates. When a newer release exists, the update dialog shows release notes and installer details.</p>
+          <ul>
+            <li><strong>Download &amp; Install</strong> streams the Windows installer with progress, supports cancel and retry, checks the expected size and PE header, and verifies SHA-256 when a checksum asset is present.</li>
+            <li><strong>Later</strong> dismisses the prompt for the current session; <strong>Skip this release</strong> persists so you are not asked again until a newer release appears.</li>
+            <li>The update source is configurable in Preferences ▸ General (or via <code>ATLAS_UPDATE_REPO</code>). Optional background fetch is off by default and can be enabled separately.</li>
+          </ul>
+
+          <h2 id="build" class="guide-section">Build from source</h2>
+          <p>AtlasGit is MIT licensed. To build it yourself you need Node.js 22+, Rust stable, Git, and the Tauri prerequisites for your OS.</p>
+          <pre><code>git clone https://github.com/malikrajat/AtlasGit.git
+cd AtlasGit
+npm ci
+npm run dev            # run the desktop app in development
+npm run typecheck      # renderer typecheck
+npm test               # Rust test suites
+
+npm run dist:win       # Windows NSIS installer
+npm run dist:linux     # AppImage + DEB + RPM</code></pre>
+          <p>To publish a release from GitHub, push a release tag. The <strong>Build &amp; Release</strong> workflow builds Windows and Linux packages and attaches them with <code>SHA256SUMS.txt</code> to a GitHub Release. Full details live in the <a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">repository</a>.</p>
+
+          <h2 id="download-faq" class="guide-section">Download FAQ</h2>
+          <h3>Why does Windows SmartScreen warn me?</h3>
+          <p>The installers are not yet commercially code-signed, so SmartScreen has no publisher reputation to show. Verify the SHA-256 checksum first, confirm the file came from the official GitHub release, and then choose <strong>More info → Run anyway</strong> if you are comfortable proceeding.</p>
+          <h3>Do I need an account to download or use AtlasGit?</h3>
+          <p>No. There is no sign-up, no license key and no trial. Git hosting integrations use your own tokens; Atlas AI uses your own provider key or a local model.</p>
+          <h3>Which file should I pick on Linux?</h3>
+          <p>AppImage is the most portable. Choose DEB for Debian, Ubuntu or Mint, or RPM for Fedora, RHEL, Rocky, Alma or openSUSE. Each Linux package is built by CI from the release tag and should be treated as a fresh CI build.</p>
+          <h3>Is there a macOS build?</h3>
+          <p>No. AtlasGit is currently available for Windows and Linux only. It is maintained by one developer who does not have Apple hardware or a notarization setup, so no macOS package is built or offered.</p>
+          <p>Still need help? Read the <a href="/guide">user guide</a>, browse the <a href="/faq">FAQ</a>, or open an issue on <a href="{{GITHUB_URL}}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Release notes">
+    <div class="container">
+      <div class="page-cta reveal">
+        <div>
+          <p class="eyebrow">What’s new in AtlasGit</p>
+          <h2>See what changed in this release.</h2>
+          <p>Highlights, fixes and platform notes for the latest release — and how to verify the download yourself.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="/changelog">Read the changelog</a>
+          <a class="btn btn-primary" href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">GitHub release ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- @share-bar -->
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

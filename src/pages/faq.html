@@ -1,0 +1,316 @@
+<!--
+{
+  "title": "FAQ — AtlasGit Visual Git Workbench Questions Answered",
+  "description": "Answers about AtlasGit privacy, offline use, licensing, Atlas AI, Conflict Studio, Agent Sessions, integrations, platforms and updates.",
+  "nav": "faq",
+  "order": 8,
+  "changefreq": "monthly",
+  "priority": 0.8,
+  "keywords": "AtlasGit FAQ, AtlasGit privacy, AtlasGit offline, Atlas AI FAQ, Conflict Studio FAQ, Agent Sessions FAQ, local-first Git workbench, open source Git client questions",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is AtlasGit private — where does my data live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AtlasGit is local-first by default. Repositories, commits, diffs, keys, layouts, preferences, logs and AI usage history stay on your machine. There is no AtlasGit account, no AtlasGit cloud and zero AtlasGit telemetry. Git operations talk directly to the remotes you configure. Atlas AI requests go from your machine to the provider you choose after you confirm the send. Update checks contact GitHub Releases (on by default, configurable in Preferences), and optional background fetch is off by default. The optional Team Server is software you host yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AtlasGit work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Opening repositories, reading the Lane map, staging, committing, rebasing and resolving conflicts in Conflict Studio all work with no internet connection and no login. Atlas AI is optional and disabled until you configure a provider; point it at a local runtime such as Ollama, LM Studio, vLLM or llama.cpp and those requests stay on your machine or network too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AtlasGit really free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AtlasGit is free and open source under the MIT License. Every feature is enabled — there is no subscription, account wall, trial timer, watermark or locked tier. Download the installer or clone the repository and build it yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account or subscription to use AtlasGit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AtlasGit has no vendor account, no sign-in wall and no paywall. Git hosting integrations use your own personal access tokens or your own OAuth App client ID. Atlas AI uses your own provider key or a local model. Your only costs are whatever your chosen AI provider or Git host charges you — AtlasGit itself never bills you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AI included, or do I bring my own key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bring your own key. Atlas AI ships 36 provider presets across seven categories — cloud labs, routers and aggregators, developer and coding platforms, emerging and regional labs, enterprise gateways, local and offline runtimes, and custom future provider presets. Connect OpenAI, Anthropic Claude, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, xAI, Azure OpenAI, OpenCode Go or Console, Ollama, LM Studio, vLLM, llama.cpp and more. Local runtimes require no API key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I don't want AI at all?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simply leave Atlas AI disabled. No provider is configured out of the box and no AI request is made until you add a provider and start an AI action. Git operations, the Lane map, Conflict Studio, rebases, Agent Sessions, integrations and the Team Server all work without AI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can Atlas AI actually do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Atlas AI has three modes: Lifecycle (project brief, standup summary, branch-name suggestion, explain branch or working changes, plan commits, stash message, pre-commit and pre-push review, draft commit message, PR prep and changelog), Ask AI (repository-aware chat) and Do it (plain-English Git plans). Per-feature routing lets you send commit messages, explanations, conflict help, PR text, stash messages, Atlas AI and custom prompts to different configured providers or models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Atlas AI change my repository on its own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Atlas AI output is advisory. Suggestions appear in reviewable dialogs or panels, and nothing is applied until you click an explicit action such as Apply suggestion, Apply to .gitignore or Approve & Run. Plans are validated against a fixed action whitelist, destructive steps ask again, and execution stops on the first failure. Atlas AI never edits code or invents arbitrary shell commands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is sent with an Atlas AI request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only what the selected feature needs — for example the staged diff for a commit message, or the selected conflict stages for a conflict suggestion — plus your prompt. When Confirm before send is on (the default), AtlasGit shows what will be sent and to which provider and model first. Secret redaction strips PEM private keys, common API token formats and password or API-key assignments before the request leaves your machine. Per-profile daily request and token limits and a local usage ledger are included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AtlasGit replace Git or my credential manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AtlasGit runs your configured Git executable with argument arrays (never through a shell), so your Git config, hooks, SSH agent and credential manager continue to work. Connected GitHub tokens are only injected for matching HTTPS remote operations via a per-command helper; tokens are never written to disk or command lines. SSH remotes use your normal SSH setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Conflict Studio work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conflict Studio reads the real index stages from Git — :1: Base, :2: Current and :3: Incoming — and shows them beside one another above an editable Output. For each conflict block you can accept Current, Incoming, Both or Base; manual edits disable quick accepts so your text is protected. Save & Mark Resolved writes the file and runs git add only after conflict markers are gone. Continue, Skip and Abort drive the real Git operation. Optional Atlas AI suggestions are reviewed and applied explicitly before saving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which coding agents can run in Agent Sessions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AtlasGit auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on your PATH, and also supports any custom command. Each Agent Session gets its own worktree, branch, setup commands and real PTY terminal. Vendor CLIs must already be installed and authenticated on your machine; they are not bundled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Git hosts and issue trackers integrate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Git hosts: GitHub, GitHub Enterprise Server, GitLab.com, GitLab Self-Managed, Bitbucket Cloud, Bitbucket Data Center, Azure DevOps Services and Azure DevOps Server. Issue trackers: GitHub Issues, GitLab Issues, Jira Cloud, Jira Data Center and Trello. All use your own credentials. Live mutating API calls depend on your accounts, scopes and server configuration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to run a Team Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AtlasGit is fully usable as a single-user desktop workbench. The optional self-hosted Team Server adds organizations, members and roles, shared Repo Groups, Team Radar, OIDC and SAML SSO setup, Atlas AI policies, audit logs, analytics and an internal software directory. It is the Node/Fastify + SQLite service included in the repository, running on your infrastructure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platforms does AtlasGit support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AtlasGit is built with cross-platform Tauri 2 and Rust and currently ships for Windows 10/11 (x64) and Linux (x64 AppImage, DEB and RPM). The Windows installer is packaged locally and Windows DPAPI is the production credential vault. Linux packages are fresh CI builds from the GitHub Actions release workflow and use a local development credential fallback. macOS is not currently available: the single developer has no Apple hardware or notarization setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are updates delivered and verified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AtlasGit checks GitHub Releases at startup (after a short delay), every six hours, on focus when the check is stale, and manually from Help ▸ Check for Updates. Automatic update checks are on by default and configurable in Preferences ▸ General. When a newer release exists, the update dialog shows release notes and installer details. Downloading the Windows installer verifies the expected size, PE header and SHA-256 checksum when a checksum asset is available, then runs a silent install and restarts AtlasGit only after you click the install action. Optional background fetch is off by default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data encrypted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Windows, tokens, API keys and client secrets are stored as Windows DPAPI ciphertext in the local credential vault and are excluded from diagnostics exports and logs. Non-secret data such as profiles, preferences, layout, repository paths, undo journal entries, AI usage counts and logs are stored in a local SQLite database and log file. Your Git repositories remain in their own folders. Linux CI builds use a local development credential fallback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AtlasGit compare with other Git tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AtlasGit is an independent, MIT-licensed workbench built on the real Git CLI. It combines a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Sessions in isolated worktrees and an optional self-hosted Team Server. See the comparison page for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contribute or report a bug?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Visit the AtlasGit repository on GitHub to open issues or pull requests. For security or sensitive topics, email contact@rajatmalik.dev instead of posting publicly. Helpful bug reports include what you were doing, your OS and the sanitized error from Preferences ▸ Logs & Support."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "{{SITE_URL}}/faq"
+        }
+      ]
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-faq">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">FAQ</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--green">Frequently asked questions</p>
+      <h1 id="page-title">Straight answers about <span class="gradient-text">AtlasGit.</span></h1>
+      <p class="lead">Privacy, offline use, licensing, Atlas AI, Conflict Studio, Agent Sessions, integrations and platform support — in plain language. If something is missing, <a href="/contact">ask the developer</a>.</p>
+      <div class="page-hero__meta">
+        <span>Local-first · Works offline</span><span class="dot"></span>
+        <span>0 AtlasGit telemetry</span><span class="dot"></span>
+        <span>MIT licensed</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="faq-list reveal">
+        <details class="faq-item" name="faq" open>
+          <summary>Is AtlasGit private — where does my data live?</summary>
+          <div class="faq-item__body"><p>AtlasGit is local-first by default. Repositories, commits, diffs, keys, layouts, preferences, logs and AI usage history stay on your machine. There is no AtlasGit account, no AtlasGit cloud and zero AtlasGit telemetry. Git operations talk directly to the remotes you configure. Atlas AI requests go from your machine to the provider you choose after you confirm the send. Update checks contact GitHub Releases (on by default, configurable in Preferences), and optional background fetch is off by default. The optional Team Server is software you host yourself. See the <a href="/privacy">privacy policy</a> for the full detail.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Does AtlasGit work offline?</summary>
+          <div class="faq-item__body"><p>Yes. Opening repositories, reading the Lane map, staging, committing, rebasing and resolving conflicts in Conflict Studio all work with no internet connection and no login. Atlas AI is optional and disabled until you configure a provider; point it at a local runtime such as Ollama, LM Studio, vLLM or llama.cpp and those requests stay on your machine or network too.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Is AtlasGit really free and open source?</summary>
+          <div class="faq-item__body"><p>Yes. AtlasGit is free and open source under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT License</a>. Every feature is enabled — there is no subscription, account wall, trial timer, watermark or locked tier. Download the installer or clone the repository and build it yourself.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Do I need an account or subscription to use AtlasGit?</summary>
+          <div class="faq-item__body"><p>No. AtlasGit has no vendor account, no sign-in wall and no paywall. Git hosting integrations use your own personal access tokens or your own OAuth App client ID. Atlas AI uses your own provider key or a local model. Your only costs are whatever your chosen AI provider or Git host charges you — AtlasGit itself never bills you.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Is AI included, or do I bring my own key?</summary>
+          <div class="faq-item__body"><p>Bring your own key. Atlas AI ships 36 provider presets across seven categories — cloud labs, routers and aggregators, developer and coding platforms, emerging and regional labs, enterprise gateways, local and offline runtimes, and custom future provider presets. Connect OpenAI, Anthropic Claude, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, xAI, Azure OpenAI, OpenCode Go or Console, Ollama, LM Studio, vLLM, llama.cpp and more. Local runtimes require no API key.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>What if I don't want AI at all?</summary>
+          <div class="faq-item__body"><p>Simply leave Atlas AI disabled. No provider is configured out of the box and no AI request is made until you add a provider and start an AI action. Git operations, the Lane map, Conflict Studio, rebases, Agent Sessions, integrations and the Team Server all work without AI.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>What can Atlas AI actually do?</summary>
+          <div class="faq-item__body"><p>Atlas AI has three modes: <strong>Lifecycle</strong> (project brief, standup summary, branch-name suggestion, explain branch or working changes, plan commits, stash message, pre-commit and pre-push review, draft commit message, PR prep and changelog), <strong>Ask AI</strong> (repository-aware chat) and <strong>Do it</strong> (plain-English Git plans).</p><p>Per-feature routing lets you send commit messages, explanations, conflict help, PR text, stash messages, Atlas AI and custom prompts to different configured providers or models.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Can Atlas AI change my repository on its own?</summary>
+          <div class="faq-item__body"><p>No. Atlas AI output is advisory. Suggestions appear in reviewable dialogs or panels, and nothing is applied until you click an explicit action such as <strong>Apply suggestion</strong>, <strong>Apply to .gitignore</strong> or <strong>Approve &amp; Run</strong>. Plans are validated against a fixed action whitelist, destructive steps ask again, and execution stops on the first failure. Atlas AI never edits code or invents arbitrary shell commands.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>What is sent with an Atlas AI request?</summary>
+          <div class="faq-item__body"><p>Only what the selected feature needs — for example the staged diff for a commit message, or the selected conflict stages for a conflict suggestion — plus your prompt. When <strong>Confirm before send</strong> is on (the default), AtlasGit shows what will be sent and to which provider and model first. Secret redaction strips PEM private keys, common API token formats and password or API-key assignments before the request leaves your machine. Per-profile daily request and token limits and a local usage ledger are included.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Does AtlasGit replace Git or my credential manager?</summary>
+          <div class="faq-item__body"><p>No. AtlasGit runs your configured Git executable with argument arrays (never through a shell), so your Git config, hooks, SSH agent and credential manager continue to work. Connected GitHub tokens are only injected for matching HTTPS remote operations via a per-command helper; tokens are never written to disk or command lines. SSH remotes use your normal SSH setup.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>How does Conflict Studio work?</summary>
+          <div class="faq-item__body"><p>Conflict Studio reads the real index stages from Git — <code>:1:</code> Base, <code>:2:</code> Current and <code>:3:</code> Incoming — and shows them beside one another above an editable Output. For each conflict block you can accept Current, Incoming, Both or Base; manual edits disable quick accepts so your text is protected. <strong>Save &amp; Mark Resolved</strong> writes the file and runs <code>git add</code> only after conflict markers are gone. Continue, Skip and Abort drive the real Git operation. Optional Atlas AI suggestions are reviewed and applied explicitly before saving.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Which coding agents can run in Agent Sessions?</summary>
+          <div class="faq-item__body"><p>AtlasGit auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on your <code>PATH</code>, and also supports any custom command. Each Agent Session gets its own worktree, branch, setup commands and real PTY terminal. Vendor CLIs must already be installed and authenticated on your machine; they are not bundled.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Which Git hosts and issue trackers integrate?</summary>
+          <div class="faq-item__body"><p>Git hosts: GitHub, GitHub Enterprise Server, GitLab.com, GitLab Self-Managed, Bitbucket Cloud, Bitbucket Data Center, Azure DevOps Services and Azure DevOps Server. Issue trackers: GitHub Issues, GitLab Issues, Jira Cloud, Jira Data Center and Trello. All use your own credentials. Live mutating API calls depend on your accounts, scopes and server configuration.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Do I have to run a Team Server?</summary>
+          <div class="faq-item__body"><p>No. AtlasGit is fully usable as a single-user desktop workbench. The optional self-hosted Team Server adds organizations, members and roles, shared Repo Groups, Team Radar, OIDC and SAML SSO setup, Atlas AI policies, audit logs, analytics and an internal software directory. It is the Node/Fastify + SQLite service included in the repository, running on your infrastructure.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Which platforms does AtlasGit support?</summary>
+          <div class="faq-item__body"><p>AtlasGit is built with cross-platform Tauri 2 and Rust and currently ships for Windows 10/11 (x64) and Linux (x64 AppImage, DEB and RPM).</p><p><strong>Current status:</strong> the Windows installer is packaged locally and Windows DPAPI is the production credential vault. Linux packages are fresh CI builds from the GitHub Actions release workflow and use a local development credential fallback. macOS is not currently available: the single developer has no Apple hardware or notarization setup.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>How are updates delivered and verified?</summary>
+          <div class="faq-item__body"><p>AtlasGit checks GitHub Releases at startup (after a short delay), every six hours, on focus when the check is stale, and manually from Help ▸ Check for Updates. Automatic update checks are on by default and configurable in Preferences ▸ General. When a newer release exists, the update dialog shows release notes and installer details. Downloading the Windows installer verifies the expected size, PE header and SHA-256 checksum when a checksum asset is available, then runs a silent install and restarts AtlasGit only after you click the install action. Optional background fetch is off by default.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Is my data encrypted?</summary>
+          <div class="faq-item__body"><p>On Windows, tokens, API keys and client secrets are stored as Windows DPAPI ciphertext in the local credential vault and are excluded from diagnostics exports and logs. Non-secret data such as profiles, preferences, layout, repository paths, undo journal entries, AI usage counts and logs are stored in a local SQLite database and log file. Your Git repositories remain in their own folders. Linux CI builds use a local development credential fallback.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>How does AtlasGit compare with other Git tools?</summary>
+          <div class="faq-item__body"><p>AtlasGit is an independent, MIT-licensed workbench built on the real Git CLI. It combines a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Sessions in isolated worktrees and an optional self-hosted Team Server. See the <a href="/compare">comparison page</a> for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI.</p></div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>How can I contribute or report a bug?</summary>
+          <div class="faq-item__body"><p>Visit the AtlasGit repository on GitHub to open issues or pull requests. For security or sensitive topics, email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> instead of posting publicly. Helpful bug reports include what you were doing, your OS and the sanitized error from Preferences ▸ Logs &amp; Support.</p></div>
+        </details>
+      </div>
+
+      <div class="page-cta reveal" style="margin-top:2rem">
+        <div>
+          <p class="eyebrow">Still curious?</p>
+          <h2>Read the guide or ask directly.</h2>
+          <p>The user guide walks through every workflow, and the developer answers questions by email.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/guide">Read the user guide</a>
+          <a class="btn btn-ghost" href="/contact">Contact the developer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

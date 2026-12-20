@@ -1,0 +1,281 @@
+<!--
+{
+  "title": "User Guide — Using the AtlasGit Visual Git Workbench",
+  "description": "Learn AtlasGit: open a repository, read the Lane map, stage, resolve conflicts in Conflict Studio, rebase with Revise on Top, set up Atlas AI and run Agent Sessions in isolated worktrees.",
+  "nav": "guide",
+  "order": 5,
+  "changefreq": "monthly",
+  "priority": 0.85,
+  "keywords": "AtlasGit guide, how to use AtlasGit, Lane map tutorial, Conflict Studio guide, Atlas AI setup, Agent Sessions worktree guide, local-first Git workbench, offline Git client, visual Git guide, interactive rebase guide, self-hosted Team Server guide",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "AtlasGit user guide",
+      "description": "A practical guide to every major AtlasGit workflow, from opening a repository to Conflict Studio, Atlas AI setup, Agent Sessions and the optional Team Server.",
+      "inLanguage": "en",
+      "url": "{{SITE_URL}}/guide",
+      "author": {
+        "@type": "Person",
+        "name": "Rajat Malik",
+        "url": "https://rajatmalik.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guide",
+          "item": "{{SITE_URL}}/guide"
+        }
+      ]
+    }
+  ],
+  "ogType": "article"
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-guide">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Guide</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--green">User guide · Local-first</p>
+      <h1 id="page-title">From first open to <span class="gradient-text">confident merge.</span></h1>
+      <p class="lead">AtlasGit is a visual layer over the real Git CLI — not a replacement for it — and it runs core Git <strong>on your own machine</strong>. Core Git workflows work offline. This guide walks through installation, the repository view, everyday Git operations, Conflict Studio, Atlas AI setup, Agent Sessions, integrations and the optional Team Server.</p>
+      <div class="page-hero__meta">
+        <span>Local-first · Works offline</span><span class="dot"></span>
+        <span>0 AtlasGit telemetry</span><span class="dot"></span>
+        <span>Windows 10/11 · Linux x64</span><span class="dot"></span>
+        <span><a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">Contribute on GitHub ↗</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="docs-layout">
+        <aside class="docs-toc" aria-label="Guide contents">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#install">1. Install &amp; first run</a></li>
+            <li><a href="#repository-view">2. Repository view tour</a></li>
+            <li><a href="#staging">3. Stage, diff &amp; commit</a></li>
+            <li><a href="#branches">4. Branches, sync &amp; history</a></li>
+            <li><a href="#conflicts">5. Conflict Studio</a></li>
+            <li><a href="#rebase">6. Interactive rebase &amp; Revise on Top</a></li>
+            <li><a href="#ai">7. Atlas AI setup</a></li>
+            <li><a href="#agents">8. Agent Sessions</a></li>
+            <li><a href="#integrations">9. Integrations</a></li>
+            <li><a href="#team">10. Optional Team Server</a></li>
+            <li><a href="#shortcuts">11. Shortcuts &amp; preferences</a></li>
+            <li><a href="#updates">12. Updates, logs &amp; privacy</a></li>
+            <li><a href="#troubleshooting">13. Troubleshooting</a></li>
+          </ol>
+          <div class="toc-cta">
+            <a class="btn btn-primary btn-sm btn-block" href="{{DOWNLOAD_URL}}">Download AtlasGit</a>
+          </div>
+        </aside>
+
+        <article class="prose">
+          <h2 id="install" class="guide-section">1. Install &amp; first run</h2>
+          <p>Download the package for your platform from the <a href="/download">download page</a>. On Windows, run the downloaded <code>.exe</code> installer; on Linux, run the AppImage or install the DEB or RPM package built by CI. macOS is not currently available.</p>
+          <p>AtlasGit uses your installed Git executable. If <code>git</code> is not on <code>PATH</code>, set its full path in <strong>Preferences ▸ General</strong>. The Git executable in use is shown in <strong>About AtlasGit</strong> and in Logs &amp; Support.</p>
+          <ol class="steps">
+            <li><div><strong>Open a repository</strong>Press <kbd>Ctrl+O</kbd> or choose <strong>File ▸ Open Repo</strong> to select an existing working tree.</div></li>
+            <li><div><strong>Clone a remote</strong>Press <kbd>Ctrl+N</kbd> for the Clone dialog. Choose a provider tab (HTTPS URL, GitHub, GitLab, Bitbucket, Azure DevOps), destination folder, and optional shallow or sparse checkout.</div></li>
+            <li><div><strong>Initialize a new repository</strong>Press <kbd>Ctrl+I</kbd> to create a repo with an optional default branch name, <code>.gitignore</code> template, license and LFS setup.</div></li>
+            <li><div><strong>Pick a profile</strong>Each profile has its own Git identity, preferences, integrations, Atlas AI providers, layout and team connection. The active profile is shown in the title bar.</div></li>
+          </ol>
+          <div class="note"><strong>No account is needed.</strong> There is no sign-in wall at launch, no license activation and no trial. Git hosting accounts are optional integrations you configure only when you want them.</div>
+
+          <h2 id="repository-view" class="guide-section">2. Repository view tour</h2>
+          <ul>
+            <li><strong>Title bar &amp; menus</strong> — File, Edit, View and Help menus; open tabs with a <strong>+</strong> button; team server indicator, notifications, Preferences gear and the profile switcher.</li>
+            <li><strong>Toolbar</strong> — repository and branch selectors, Undo, Redo, Pull, Push, Branch, Stash, Pop, Terminal, Actions (command palette) and Lane map search.</li>
+            <li><strong>Left panel</strong> — toggle between <strong>List</strong> (branches, remotes, stashes, worktrees, tags, submodules, integration links) and <strong>Agents</strong> (Agent Session cards). Includes a quick filter and section visibility options.</li>
+            <li><strong>Center Lane map</strong> — multi-lane history with branch and tag chips, author, date, plus stash and working-tree rows. Use <kbd>Ctrl+F</kbd> to search commits, or the filter and column controls on the toolbar.</li>
+            <li><strong>Right panel</strong> — working changes and the commit planner, or commit details for the selected commit. Badges at the top show in-progress operations such as merge or rebase.</li>
+            <li><strong>Status bar</strong> — repository and branch context, change counts, operation status, panel toggles, zoom controls and repository status.</li>
+          </ul>
+          <div class="note note--violet"><strong>Command palette:</strong> press <kbd>Ctrl+P</kbd> to search and run any command, from creating a branch or applying a patch to opening Preferences or an Agent Session.</div>
+
+          <h2 id="staging" class="guide-section">3. Stage, diff &amp; commit</h2>
+          <p>Select the <strong>Working tree</strong> row in the Lane map (or stay on it after refresh) to work with uncommitted changes. The right panel lists unstaged, staged, conflicted and resolved files. Switch between <strong>Path</strong> and <strong>Tree</strong> views to navigate large changesets.</p>
+          <ul>
+            <li><strong>Stage files</strong> with the hover action or <strong>Stage All Changes</strong>; unstage similarly.</li>
+            <li><strong>Stage hunks or lines</strong> inside the diff view. Discard a hunk, file or all changes when you mean it.</li>
+            <li><strong>Open a file</strong> in the built-in editor (or external editor) to fix it, then save and stage from the diff toolbar.</li>
+            <li><strong>Blame, file history and file revisions</strong> are available from the diff toolbar and file context menu.</li>
+          </ul>
+          <p>Write a <strong>Commit summary</strong> and optional <strong>Description</strong> in the commit form. Under <strong>Commit options</strong> you can amend the previous commit, add co-authors, sign off, enable GPG signing, allow an empty commit or bypass hooks. Click <strong>Commit</strong> — AtlasGit builds a message file and runs <code>git commit -F -</code>.</p>
+          <div class="tip note"><strong>Atlas AI helpers in the commit form:</strong> the sparkle button drafts a message from the real staged diff. <strong>Plan commits with Atlas AI</strong> groups changed files into several logical commits; each group is staged and committed only after you approve the plan.</div>
+
+          <h2 id="branches" class="guide-section">4. Branches, sync &amp; history</h2>
+          <h3>Branches and remotes</h3>
+          <p>Create, checkout, rename, delete, pin or solo branches from the left panel or Branch menu. Set an upstream when pushing a new branch. Remotes can be added, renamed, edited, fetched, pruned and deleted.</p>
+          <h3>Pull, push, fetch</h3>
+          <p>The toolbar exposes Pull and Push split buttons. Pull supports merge, fast-forward if possible, fast-forward only and rebase. Push handles upstream setup and shows clear Git errors when a remote rejects the update. Connected GitHub tokens are injected for HTTPS operations without writing tokens to disk or the command line; SSH remotes continue to use your normal SSH agent.</p>
+          <h3>Stashes, tags and patches</h3>
+          <p>Stash tracked changes, include untracked files, or stash only staged changes. Apply, pop, drop or create a branch from a stash. Create lightweight or annotated tags and push them to a remote. Patches can be created from commits or file changes and applied later.</p>
+          <h3>Advanced operations</h3>
+          <p>AtlasGit wraps real Git for cherry-pick, revert, reset, bisect, worktrees, submodules, Git LFS actions, notes, reflog, Gitflow start and finish and hooks. Gitflow step progress is tracked in <code>.git/atlasgit-gitflow.json</code>. Mutating operations are recorded in the undo journal where supported.</p>
+
+          <h2 id="conflicts" class="guide-section">5. Resolve merge conflicts in Conflict Studio</h2>
+          <p>When a merge, rebase, cherry-pick or revert stops on a conflict, AtlasGit detects it from the real Git index and operation state. Conflicted files appear in the right panel and Conflict Studio opens from the banner or a file’s <strong>Resolve</strong> action.</p>
+          <ol class="steps">
+            <li><div><strong>Read the three panes</strong>The top row shows <strong>A Current</strong> (your side or target), <strong>B Base</strong> (the common ancestor from index stage 1) and <strong>C Incoming</strong> (the other side). Each pane is labelled with its commit or branch.</div></li>
+            <li><div><strong>Resolve each block</strong>In the Output section, pick <strong>Current</strong>, <strong>Incoming</strong>, <strong>Both</strong> or <strong>Base</strong> for the active conflict block. Quick accepts fill the merged Output; use previous and next to move between blocks. <strong>Reset to conflict blocks</strong> restores quick-accept mode after manual edits.</div></li>
+            <li><div><strong>Review the Output</strong>Edit the merged Output directly if the right answer needs a blend. Manual edits disable quick accepts for that block so your text is not overwritten. Remaining conflict markers are clearly highlighted.</div></li>
+            <li><div><strong>Save &amp; Mark Resolved</strong>This writes the working file and stages it with <code>git add</code>. It refuses to save while conflict markers remain unresolved. Binary conflicts ask you to pick Current or Incoming explicitly.</div></li>
+            <li><div><strong>Continue the operation</strong>Once every conflicted file is resolved, use <strong>Continue merge/rebase</strong> in the right panel or editor. <strong>Skip</strong> (where available) or <strong>Abort</strong> is always one click away.</div></li>
+          </ol>
+          <div class="note note--violet"><strong>Atlas AI suggestion:</strong> click <strong>Suggest resolution with Atlas AI</strong> to send the real Current, Base and Incoming stages to your configured provider (after confirmation and redaction). The suggestion appears in the side panel with a confidence note. Click <strong>Apply suggestion</strong> to place it in Output — nothing is written or staged until you then choose <strong>Save &amp; Mark Resolved</strong>.</div>
+
+          <h2 id="rebase" class="guide-section">6. Interactive rebase &amp; Revise on Top</h2>
+          <h3>Revise on Top of Another Branch</h3>
+          <p>Use <strong>Revise on Top…</strong> from the Branch menu to replay your branch’s commits onto a newer base. The wizard previews every commit that will be replayed, warns about files likely to conflict, and lets you optionally review each step before applying. Only your source branch moves; the target branch is untouched.</p>
+          <h3>Interactive rebase plan</h3>
+          <p>For finer control, open the interactive rebase planner against a base commit and arrange <code>pick</code>, <code>reword</code>, <code>squash</code>, <code>fixup</code>, <code>edit</code> or <code>drop</code> steps. AtlasGit generates the todo list and commit-message queue and lets the application binary act as Git’s sequence and message editor, so no extra runtime or script helper is required.</p>
+          <h3>If replay conflicts</h3>
+          <p>The rebase pauses exactly like a normal Git rebase. Resolve the files in Conflict Studio and click <strong>Continue rebase</strong>. AtlasGit keeps the queued plan active, so remaining reword or fixup messages still apply. <strong>Abort rebase</strong> restores the original branch state.</p>
+          <h3>Restructure commits with Atlas AI</h3>
+          <p>Select two or more contiguous commits in the Lane map (Shift-click for a range, Ctrl/Cmd-click to add individual commits) and choose <strong>Restructure commits with Atlas AI</strong>. Atlas AI proposes grouped commits with summaries and descriptions. You can edit, reorder, or drop groups — omitted selected commits are preserved as their own groups — then click <strong>Approve &amp; Rewrite N Commits</strong>. Combined commits from different authors receive <code>Co-authored-by</code> trailers automatically.</p>
+
+          <h2 id="ai" class="guide-section">7. Set up Atlas AI</h2>
+          <p>AtlasGit ships no AI credits and makes no AI requests until you configure a provider. Everything below lives in <strong>Preferences ▸ Atlas AI</strong>.</p>
+          <ol class="steps">
+            <li><div><strong>Turn Atlas AI on</strong>Enable <strong>Enable Atlas AI</strong>. With no provider configured, the section shows an <strong>Add AI provider</strong> button and quick-add chips for OpenAI, OpenCode Go, OpenCode Console, Anthropic Claude, Google Gemini, DeepSeek and local Ollama.</div></li>
+            <li><div><strong>Pick a preset or custom endpoint</strong>Browse 36 presets across seven categories. Selecting a preset fills label, protocol, base URL, default model and model suggestions. Choose <strong>Custom preset</strong> for any future provider and save it for reuse.</div></li>
+            <li><div><strong>Enter key and model</strong>Paste your API key (not required for local Ollama or localhost endpoints) and choose or type the model. AtlasGit identifies itself with an <code>AtlasGit</code> <code>User-Agent</code> header; OpenCode Go and Console also receive a stable per-provider session header.</div></li>
+            <li><div><strong>Test, then save</strong>Click <strong>Test connection</strong>. AtlasGit sends a tiny “Reply with exactly: OK” request and reports the real result. The Save button stays disabled until the test succeeds. On Windows, your key is stored encrypted as DPAPI ciphertext in this profile.</div></li>
+            <li><div><strong>Route feature groups</strong>Optionally map <em>Commit messages &amp; composer</em>, <em>Explain changes &amp; reviews</em>, <em>Conflict resolution</em>, <em>Pull request text</em>, <em>Stash messages</em>, <em>Atlas AI (brief, standup, chat, Do it)</em> and <em>Custom prompts</em> to different configured providers. Any group left on “Use active provider” follows the default.</div></li>
+            <li><div><strong>Review privacy settings</strong>Keep <strong>Confirm before send</strong> and <strong>Secret redaction</strong> enabled. Set daily request and token limits if you share a key. Usage is logged locally with feature, provider, token counts and outcome.</div></li>
+          </ol>
+          <h3>Using the Atlas AI panel</h3>
+          <ul>
+            <li><strong>Lifecycle</strong> — guided stages from Plan to Deliver: project brief, standup summary, branch-name suggestion, explain branch, explain working changes, plan commits, stash with an Atlas AI message, pre-commit review, pre-push review, draft commit message, PR prep and changelog.</li>
+            <li><strong>Ask AI</strong> — a per-repository chat that sends your question plus current repo state, recent commits and working diff. Conversations persist per repository for the session and keep the last 12 turns in context.</li>
+            <li><strong>Do it</strong> — describe a Git task in plain English. The backend asks the model for a JSON plan restricted to a fixed whitelist: create/checkout branch, stage/unstage/discard files, commit, stash push/pop, pull, push, fetch, create tag, undo/redo. Paths and ref names are validated against real repository state. You see numbered step cards and click <strong>Approve &amp; Run</strong>; destructive steps trigger an extra confirmation and execution stops at the first failure.</li>
+          </ul>
+          <div class="note"><strong>What is sent?</strong> Only the prompt context each feature needs plus your question. Secret redaction strips PEM keys, common token formats and password or API-key assignments before sending. Nothing is sent through an AtlasGit server — requests go directly from your machine to the provider base URL you configured.</div>
+
+          <h2 id="agents" class="guide-section">8. Agent Sessions in worktrees</h2>
+          <p>The <strong>Agents</strong> view (left panel toggle) lets you start and supervise coding agents without disturbing your main working tree.</p>
+          <ol class="steps">
+            <li><div><strong>Start a session</strong>Click <strong>New Agent Session</strong> (or the <strong>+</strong> button). Choose a branch name, base branch, coding agent (Claude Code, Codex CLI, Gemini CLI, OpenCode, or a custom command) and optional setup commands.</div></li>
+            <li><div><strong>Work in isolation</strong>AtlasGit creates a worktree and branch under the app-data <code>worktrees/</code> folder and launches the agent in a real PTY terminal. Its status card shows branch, folder, runtime status, diff counts and actions.</div></li>
+            <li><div><strong>Supervise</strong>Open <strong>Terminal</strong> to watch or type into the session, <strong>Restart</strong> or <strong>Stop</strong> it, or <strong>Review</strong> to open the worktree as a repository tab.</div></li>
+            <li><div><strong>Deliver or clean up</strong>Use <strong>Push</strong> or <strong>PR</strong> when the work is ready. <strong>Remove</strong> deletes the session and worktree after confirmation. If uncommitted changes remain, AtlasGit refuses silently destructive cleanup and asks before forcing — your branch is preserved either way.</div></li>
+          </ol>
+
+          <h2 id="integrations" class="guide-section">9. Integrations, Radar &amp; Action Center</h2>
+          <p>Open <strong>Preferences ▸ Integrations</strong> to connect provider accounts. AtlasGit supports GitHub and GitHub Enterprise Server, GitLab.com and Self-Managed, Bitbucket Cloud and Data Center, Azure DevOps Services and Server, Jira Cloud and Data Center, and Trello.</p>
+          <ul>
+            <li><strong>Personal access tokens</strong> — paste a token with the scopes your host requires. AtlasGit tests the connection and stores the token encrypted with DPAPI on Windows.</li>
+            <li><strong>GitHub browser sign-in (OAuth Device Flow)</strong> — create your own GitHub OAuth App (or GitHub App with Device Flow enabled), paste its Client ID, click to copy the user code, authorize in the browser and let AtlasGit poll until complete. Expiring tokens are renewed automatically before API calls and HTTPS Git operations, on auth failures, and on a background schedule.</li>
+            <li><strong>Pull requests &amp; issues</strong> — browse, create and review PRs, inspect issue lists and connect trackers from Radar and dedicated pages.</li>
+            <li><strong>Radar, Repo Groups &amp; Action Center</strong> — Radar gathers pull requests, issues, work-in-progress repositories and snoozed items into one cross-repo queue; Repo Groups keep repositories organised; Action Center highlights what needs your attention next. They work without any account, filling in as providers are connected.</li>
+          </ul>
+
+          <h2 id="team" class="guide-section">10. Optional self-hosted Team Server</h2>
+          <p>Team features are completely optional. To connect, deploy the Node/Fastify + SQLite Team Server from the repository’s <code>server/</code> folder on your own infrastructure, then enter its URL and token in <strong>Preferences ▸ Team Server</strong>.</p>
+          <p>Once connected, organization administrators can manage members, roles and teams, shared Repo Groups, the internal software directory, OIDC/SAML SSO configuration, Atlas AI policy (allowed providers, BYOK requirement, redaction and daily limits), audit logs and analytics. Policy is enforced locally by the desktop app; the server never gains access to repository contents beyond what the policy endpoints return.</p>
+
+          <h2 id="shortcuts" class="guide-section">11. Shortcuts &amp; preferences</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Action</th><th>Default shortcut</th></tr></thead>
+              <tbody>
+                <tr><td>Command palette</td><td><kbd>Ctrl+P</kbd></td></tr>
+                <tr><td>Open repository</td><td><kbd>Ctrl+O</kbd></td></tr>
+                <tr><td>Clone repository</td><td><kbd>Ctrl+N</kbd></td></tr>
+                <tr><td>Initialize repository</td><td><kbd>Ctrl+I</kbd></td></tr>
+                <tr><td>Preferences</td><td><kbd>Ctrl+,</kbd></td></tr>
+                <tr><td>New tab / Close tab / Reopen tab</td><td><kbd>Ctrl+T</kbd> / <kbd>Ctrl+W</kbd> / <kbd>Ctrl+Shift+T</kbd></td></tr>
+                <tr><td>Search commits</td><td><kbd>Ctrl+F</kbd></td></tr>
+                <tr><td>Toggle left panel / terminal</td><td><kbd>Ctrl+Alt+L</kbd> / <kbd>Ctrl+`</kbd></td></tr>
+                <tr><td>Undo / Redo Git operation</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd></td></tr>
+                <tr><td>Open external editor / terminal / file manager</td><td><kbd>Ctrl+Shift+E</kbd> / <kbd>Alt+T</kbd> / <kbd>Alt+O</kbd></td></tr>
+                <tr><td>Repo Management</td><td><kbd>Ctrl+Alt+O</kbd></td></tr>
+                <tr><td>Zoom in / out / reset</td><td><kbd>Ctrl+=</kbd> / <kbd>Ctrl+-</kbd> / <kbd>Ctrl+0</kbd></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Every shortcut can be changed in <strong>Preferences ▸ Keyboard Shortcuts</strong>, which includes conflict detection and a live recorder. The preferences overlay has a searchable settings index with 14 sections: General, Profiles, SSH &amp; Credentials, Integrations, Atlas AI, External Tools &amp; Agents, UI Customization, Notifications, Commit Signing, GitFlow/Hooks/LFS, Keyboard Shortcuts, Team Server, Logs &amp; Support and About AtlasGit.</p>
+          <p><strong>Appearance &amp; language:</strong> choose System, Light or Dark theme and a custom accent under Display &amp; Graph. Built-in languages are English, German and French; import or drop additional JSON locale files in the <code>locales</code> folder under your data directory.</p>
+
+          <h2 id="updates" class="guide-section">12. Updates, logs &amp; privacy</h2>
+          <ul>
+            <li><strong>Updates:</strong> update checks contact GitHub Releases. Automatic checks are on by default and can be disabled in Preferences ▸ General; checks run on startup, every six hours, on focus when stale and manually from Help ▸ Check for Updates. The Windows installer download is verified for size, PE header and SHA-256 before a one-click silent install and restart.</li>
+            <li><strong>Logs &amp; support:</strong> Preferences ▸ Logs &amp; Support shows the live event log, allows copying diagnostics and opening the log folder. Exported data never includes tokens, API keys, client secrets or passwords.</li>
+            <li><strong>Local folders:</strong> your data lives in the per-user app-data folder (override with <code>ATLAS_DATA_DIR</code>) as a SQLite database, logs and worktrees. Repositories stay wherever you keep them.</li>
+            <li><strong>Privacy &amp; offline use:</strong> AtlasGit is local-first by default, with zero AtlasGit telemetry, no ads, no accounts and no AtlasGit cloud or proxy. Core Git workflows work with no internet connection. Network access is used for update checks against GitHub Releases (enabled by default, configurable in Preferences ▸ General), optional background fetch (off by default), and features you configure — Git remote operations, integration calls, Atlas AI requests you confirm, or your own Team Server. On Windows, tokens and API keys are stored as DPAPI ciphertext and excluded from logs and exports; Linux CI builds use a local development fallback.</li>
+          </ul>
+
+          <h2 id="troubleshooting" class="guide-section">13. Troubleshooting</h2>
+          <h3>“Git executable not found” or a Git error</h3>
+          <p>Install Git and make sure it is on <code>PATH</code>, or set the full path to <code>git.exe</code> in Preferences ▸ General. Reopen Preferences to verify the detected executable.</p>
+          <h3>An Atlas AI request fails</h3>
+          <p>Open Preferences ▸ Atlas AI, select the provider and click <strong>Test</strong>. Check the base URL (most OpenAI-compatible providers expect <code>/v1</code>), model name, API key and any required extra headers. For OpenCode Go or Console, confirm your subscription and credits and that the model is available on that endpoint. Failed requests are recorded in your local usage ledger with the provider’s error message.</p>
+          <h3>A GitHub integration returns 401 or 403</h3>
+          <p>Confirm your token scopes or reconnect with device-flow sign-in. Expiring OAuth tokens renew automatically; classic non-expiring PATs do not expire and work as long as the token remains valid on GitHub.</p>
+          <h3>A merge keeps pausing during rebase</h3>
+          <p>That is intentional: resolve each conflicted file in Conflict Studio, choose <strong>Save &amp; Mark Resolved</strong>, then click <strong>Continue rebase</strong>. Use <strong>Abort rebase</strong> at any point to restore the original state.</p>
+          <h3>Platform notes</h3>
+          <p>Windows 10/11 x64 is the locally packaged target with the production DPAPI credential vault. Linux x64 packages are fresh CI builds from the GitHub Actions release workflow and use a local development credential fallback; test them on your distribution before relying on them for production credentials. macOS is not currently available. Builds are not yet commercially code-signed.</p>
+          <div class="note">
+            <strong>Still stuck?</strong> Open an issue on <a href="{{GITHUB_URL}}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with what you were doing, your OS and the sanitized error from Logs &amp; Support — or <a href="/contact">contact the developer</a>.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Next steps">
+    <div class="container">
+      <div class="page-cta reveal">
+        <div>
+          <p class="eyebrow">Ready to try it?</p>
+          <h2>Open a repository and follow the map.</h2>
+          <p>Free, open source and local-first. Download AtlasGit for Windows or check the Linux CI packages.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{DOWNLOAD_URL}}">Download AtlasGit</a>
+          <a class="btn btn-ghost" href="/faq">Read the FAQ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- @share-bar -->
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

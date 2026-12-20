@@ -1,0 +1,100 @@
+<!--
+{
+  "title": "Accessibility — AtlasGit Website & App",
+  "description": "AtlasGit's accessibility commitment: keyboard-friendly navigation, reduced-motion support, a motion pause toggle, high-contrast design and semantic markup.",
+  "nav": "accessibility",
+  "order": 23,
+  "changefreq": "yearly",
+  "priority": 0.3,
+  "keywords": "AtlasGit accessibility, accessible website, reduced motion, keyboard navigation, WCAG",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Accessibility",
+      "url": "{{SITE_URL}}/accessibility",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Accessibility",
+          "item": "{{SITE_URL}}/accessibility"
+        }
+      ]
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-accessibility">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Accessibility</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Trust</p>
+      <h1 id="page-title">Accessibility</h1>
+      <p class="lead">AtlasGit should be usable by as many people as possible. Here is what this website does today, where we know it can improve, and how to tell us when something gets in your way.</p>
+      <div class="page-hero__meta"><span class="chip">Last updated: 20 December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-page">
+      <article class="prose">
+        <h2>What we have built in</h2>
+        <ul>
+          <li><strong>Keyboard navigation.</strong> Every link, button, tab, filter, accordion and form control is reachable and operable with a keyboard. A “Skip to content” link is the first focusable element on every page, and focus outlines are always visible.</li>
+          <li><strong>Tabs and interactive widgets follow ARIA patterns.</strong> The workflow showcase tabs and Atlas AI tabs support arrow keys, Home and End, expose <code>aria-selected</code>, and tie each panel to its tab with <code>aria-controls</code> and <code>aria-labelledby</code>.</li>
+          <li><strong>Reduced motion.</strong> The site respects <code>prefers-reduced-motion</code>. Visitors who prefer less motion get a still background scene and no entrance animations. A visible <strong>Pause motion</strong> control in the hero and footer lets anyone stop the ambient animation, ripple effects and ticker at any time; the choice is remembered locally.</li>
+          <li><strong>The animated scene is decorative.</strong> The WebGL canvases and orb waves are hidden from assistive technology. The orb is a real button with a clear label, and every piece of information from the hero is also available as text.</li>
+          <li><strong>Colour and contrast.</strong> The palette is designed for a dark theme with bright primary text, jade and amber accents and underlined links inside body copy. Colour is never the only way to convey status: labels, icons and text accompany it.</li>
+          <li><strong>Semantic structure.</strong> Pages use one main landmark, a single H1, ordered heading levels, header, nav and footer landmarks, lists for lists, real buttons for actions and tables with headers for comparisons.</li>
+          <li><strong>Responsive and reflow-friendly.</strong> Layouts reflow down to small phone widths without requiring horizontal scrolling; wide tables scroll inside their own container. Most text can be zoomed to 200% without losing function.</li>
+          <li><strong>Forms with clear feedback.</strong> Labels are associated with inputs, required fields are marked, and status messages use live regions. The contact form validates required fields and announces sending, success and error states; a message is transmitted to Web3Forms only after you choose <strong>Send message</strong>.</li>
+          <li><strong>No autoplaying audio or video.</strong> Nothing plays sound or moves automatically in a way that cannot be paused.</li>
+        </ul>
+
+        <h2>Known limitations</h2>
+        <ul>
+          <li>This website has not yet undergone a formal third-party WCAG 2.2 AA audit. We aim to meet AA and welcome specific reports.</li>
+          <li>The ambient background is a WebGL visual. When motion is paused or unavailable, a static CSS gradient is shown instead; the experience remains fully usable.</li>
+          <li>Some tiny uppercase monospace labels use small font sizes for visual rhythm. If you find any label hard to read, browser zoom and OS text scaling are supported; tell us which label and we will improve it.</li>
+          <li>The desktop application’s accessibility is improved separately from this site. Its complex virtualized Lane map and custom desktop shell have not been fully audited with screen readers. Reports about the app are welcome at the same address.</li>
+        </ul>
+
+        <h2>Feedback</h2>
+        <p>If you encounter a barrier on this website or in the desktop app, please email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> with the page or feature, your browser or OS, what you were trying to do and what happened. We aim to respond within a few days and will fix issues in the public repository wherever possible.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

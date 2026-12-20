@@ -1,0 +1,211 @@
+<!--
+{
+  "title": "About AtlasGit — Visual Git Workbench by Rajat Malik",
+  "description": "Why AtlasGit exists: an open-source, local-first, offline-ready visual Git workbench built with Tauri 2, Rust, React and SQLite by Rajat Malik.",
+  "nav": "about",
+  "order": 9,
+  "changefreq": "monthly",
+  "priority": 0.65,
+  "keywords": "about AtlasGit, Rajat Malik developer, local-first Git workbench, offline Git client, open source Git GUI, Tauri 2 Rust Git client, Lane map, Conflict Studio, Atlas AI",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About AtlasGit",
+      "url": "{{SITE_URL}}/about",
+      "description": "The story, architecture and developer behind AtlasGit.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      },
+      "about": {
+        "@type": "Person",
+        "@id": "{{SITE_URL}}/#rajat-malik",
+        "name": "Rajat Malik",
+        "jobTitle": "Senior Lead Software Engineer",
+        "url": "https://rajatmalik.dev/",
+        "sameAs": [
+          "https://github.com/malikrajat",
+          "https://www.linkedin.com/in/errajatmalik/"
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": "{{SITE_URL}}/about"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "{{SITE_URL}}/#rajat-malik",
+      "name": "Rajat Malik",
+      "jobTitle": "Senior Lead Software Engineer",
+      "description": "Creator of AtlasGit and Senior Lead Software Engineer at Siemens.",
+      "image": "{{SITE_URL}}/assets/img/brand/rajat-malik-640.webp",
+      "url": "https://rajatmalik.dev/",
+      "sameAs": [
+        "https://github.com/malikrajat",
+        "https://www.linkedin.com/in/errajatmalik/",
+        "https://rajatmalik.dev/"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Siemens"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "AtlasGit",
+      "description": "Open-source, local-first visual Git desktop workbench built with Tauri 2, Rust, React and TypeScript.",
+      "codeRepository": "{{GITHUB_URL}}",
+      "programmingLanguage": [
+        "Rust",
+        "TypeScript",
+        "CSS",
+        "HTML"
+      ],
+      "runtimePlatform": "Tauri 2",
+      "license": "https://opensource.org/license/mit",
+      "author": {
+        "@id": "{{SITE_URL}}/#rajat-malik"
+      },
+      "targetProduct": {
+        "@type": "SoftwareApplication",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-about">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">About</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--green">About the project · Local-first by default</p>
+      <h1 id="page-title">A calmer, more private way to work with Git, <span class="gradient-text">built in the open.</span></h1>
+      <p class="lead">AtlasGit is an independent, MIT-licensed, local-first visual Git desktop workbench created by Rajat Malik. It runs on your machine and works offline for core Git workflows. It exists to prove that a deeply capable Git tool does not need an account, a subscription, hidden telemetry or a vendor cloud to feel polished.</p>
+      <div class="page-hero__meta">
+        <span>Local-first · Works offline</span><span class="dot"></span>
+        <span>0 AtlasGit telemetry</span><span class="dot"></span>
+        <span>MIT License</span><span class="dot"></span>
+        <span>Tauri 2 · Rust · React · TypeScript</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <article class="prose">
+          <h2>Why AtlasGit exists</h2>
+          <p>Git is one of the most powerful tools in software engineering, and one of the least forgiving. The command line is exact but opaque under pressure. Many graphical clients solve that opacity, then ask you to create an account, pick a plan, or send your work through a vendor cloud. Free tiers shift over time, and the features you rely on most — conflict resolution, history editing, private repositories, AI — are often the first to be gated.</p>
+          <p>AtlasGit takes a different route. It puts a clear, native desktop workbench over the real Git executable and keeps your working data local by default — local-first, offline-ready, with zero AtlasGit telemetry and no vendor cloud. There is no sign-up screen, no trial timer and no upgrade button. Every workflow in the app is available on first launch, and the source is public under the MIT License so you can verify exactly what it does.</p>
+
+          <h2>What makes it different</h2>
+          <ul>
+            <li><strong>Real Git, never a reimplementation.</strong> Every mutation runs your Git CLI with an argument array from Rust, never through a shell. Hooks, SSH keys, credential helpers and Git config keep working the way you configured them.</li>
+            <li><strong>A multi-lane Lane map.</strong> History reads like a chart: branches, merges, tags, stash rows and working changes on virtualized lanes that stay quick on large repositories.</li>
+            <li><strong>Conflict Studio.</strong> Instead of two panes and guesswork, AtlasGit reads Current, Base and Incoming from Git’s index stages, puts them beside an editable Output and gives every conflict block one-click choices.</li>
+            <li><strong>Atlas AI only on your terms.</strong> There are no bundled AI credits and no vendor AI account. Connect 36 built-in provider presets — or a local Ollama, LM Studio, vLLM or llama.cpp endpoint — with your own key, route feature groups independently, redact secrets and approve every action.</li>
+            <li><strong>Agent Sessions alongside your repository.</strong> Coding agents work on isolated branches and worktrees with live PTY terminals, so your own working tree stays undisturbed while you review the branch next to the Lane map.</li>
+            <li><strong>Local-first by default, no vendor cloud.</strong> Repositories, commits, diffs, keys, settings and logs stay on your machine by default. Profiles, metadata, preferences, usage history and logs live in local SQLite, credentials are encrypted with Windows DPAPI on Windows, and core Git works offline. Network access is used for features you configure — remotes, integrations, Atlas AI providers, an optional Team Server — plus configurable GitHub Releases update checks and optional background fetch (off by default).</li>
+            <li><strong>Native and lean.</strong> Tauri 2 and Rust mean no Electron and no bundled Node.js runtime. Release builds of the Windows app run at roughly a 30 MB working set, excluding OS-managed WebView2 helpers.</li>
+          </ul>
+
+          <h2>How it is built</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Desktop shell</strong></td><td>Tauri 2 + WebView2</td><td>Native window, IPC bridge, single <code>atlas_call</code> command, event stream</td></tr>
+                <tr><td><strong>Engine</strong></td><td>Rust</td><td>Git orchestration, staging, diffs, conflict parsing, rebase plans, Gitflow, undo and redo, providers, Atlas AI, PTY Agent Sessions, updater, SQLite, DPAPI vault</td></tr>
+                <tr><td><strong>UI</strong></td><td>React 19 + TypeScript + Vite</td><td>Lane map, diffs, Conflict Studio, commit planner, Atlas AI, Radar, Repo Groups, Action Center, Preferences, localization</td></tr>
+                <tr><td><strong>Data</strong></td><td>SQLite + DPAPI</td><td>Per-profile settings, layout, repo registry, undo journal, AI usage, encrypted secrets</td></tr>
+                <tr><td><strong>Team Server</strong></td><td>Node + Fastify + SQLite (optional)</td><td>Organizations, RBAC, shared Repo Groups, SSO configuration, Atlas AI policy, audit logs, analytics</td></tr>
+                <tr><td><strong>Packaging</strong></td><td>Tauri bundler + GitHub Actions</td><td>Windows NSIS installer packaged locally; Linux AppImage, DEB and RPM built by CI; <code>SHA256SUMS.txt</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The Rust backend is covered by integration tests against real temporary Git repositories and local mock HTTP servers for provider and AI protocols. The renderer passes strict TypeScript typechecking and production builds, and release UI flows are exercised with Playwright over WebView2. Features that depend on live third-party accounts — real GitHub pushes, Azure DevOps mutations, paid AI endpoints, live SSO — remain explicitly documented as requiring your own credentials and testing. We would rather tell you what is verified than pretend everything is.</p>
+
+          <h2>Independent implementation</h2>
+          <p>AtlasGit is an independent project. Its UI copy, iconography, Rust engine, Atlas AI pipeline and Team Server are original work released under the MIT License; open-source dependencies remain under their own licenses (see the repository’s <code>THIRD_PARTY_NOTICES.md</code> and this site’s <a href="/terms#third-party">third-party notices</a>). Third-party names and trademarks mentioned for interoperability belong to their respective owners.</p>
+
+          <h2>A note on where things stand</h2>
+          <div class="note">
+            <strong>Platform status, plainly:</strong> the Windows 10/11 x64 installer is packaged locally and has the production DPAPI credential vault. Linux x64 packages (AppImage, DEB and RPM) are fresh CI builds from the GitHub Actions release workflow and use a local development credential fallback. macOS is not currently available: AtlasGit is maintained by one developer who does not have Apple hardware or a notarization setup. Builds are not yet commercially code-signed. Live third-party endpoints and automated update installation over a published release require your own accounts and a real GitHub Release. Full details live in the <a href="/faq">FAQ</a> and <a href="/download">download page</a>.
+          </div>
+
+          <h2>About the developer</h2>
+          <p><strong>Rajat Malik</strong> is a Senior Lead Software Engineer at Siemens and a frontend architect and engineering lead with more than 15 years of experience shipping high-performance products. AtlasGit started as an exploration of how far a modern Rust + Tauri desktop architecture could push a local-first developer tool — combining real Git execution, careful conflict UX, bring-your-own-key Atlas AI and isolated agent workflows without the usual account-and-subscription overhead.</p>
+          <p>He builds open-source developer tools with Rust, Tauri, React and TypeScript and is available for freelance projects, consulting, desktop app development and custom Git or DevOps tooling.</p>
+        </article>
+
+        <aside class="about-card reveal" aria-label="Developer card">
+          <img src="/assets/img/brand/rajat-malik-640.webp" srcset="/assets/img/brand/rajat-malik-320.webp 320w, /assets/img/brand/rajat-malik-640.webp 640w" sizes="(max-width: 1020px) 320px, 330px" width="640" height="640" alt="Portrait of Rajat Malik, creator of AtlasGit" loading="lazy" decoding="async">
+          <h2>Rajat Malik</h2>
+          <p>Senior Lead Software Engineer at Siemens<br>Frontend Architect &amp; Engineering Lead<br>Creator of AtlasGit</p>
+          <div class="about-card__links">
+            <a class="btn btn-primary btn-sm" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .7Z"/></svg>
+              GitHub profile
+            </a>
+            <a class="btn btn-ghost btn-sm" href="{{PORTFOLIO_URL}}" target="_blank" rel="noopener noreferrer">Portfolio · rajatmalik.dev ↗</a>
+            <a class="btn btn-ghost btn-sm" href="{{LINKEDIN_URL}}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-ghost btn-sm" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Get involved">
+    <div class="container">
+      <div class="page-cta reveal">
+        <div>
+          <p class="eyebrow">Built in the open</p>
+          <h2>Read the code. Help draw the map.</h2>
+          <p>Star the repository, report an issue, suggest a feature or open a pull request. Every contribution helps make local-first Git better for everyone.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="{{DOWNLOAD_URL}}">Download AtlasGit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

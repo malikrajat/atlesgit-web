@@ -1,0 +1,19 @@
+{
+  "name": "atlasgit-web",
+  "private": true,
+  "type": "module",
+  "description": "Official website for AtlasGit, the open-source, account-free visual Git desktop workbench, hosted at atlesgit.rajatmalik.dev.",
+  "scripts": {
+    "build": "node build.mjs && node scripts/check.mjs",
+    "dev": "node scripts/dev.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "media": "node scripts/media.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

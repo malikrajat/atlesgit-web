@@ -1,0 +1,10 @@
+# Clean URLs (extensionless page paths such as /features, /guide and /compare)
+# are the canonical form of this site. Cloudflare Pages, Netlify, GitHub Pages
+# and Vercel (cleanUrls: true) all resolve /<slug> to <slug>.html natively.
+#
+# Do NOT add 200 rewrite rules like `/features /features.html 200` here:
+# Cloudflare Pages 308-redirects any `.html` asset request back to its clean
+# URL, so a 200 proxy to a `.html` file creates an infinite redirect loop
+# (ERR_TOO_MANY_REDIRECTS) on every page except the home page.
+#
+# `npm run check` rejects 200 rewrite rules in this file to prevent regressions.

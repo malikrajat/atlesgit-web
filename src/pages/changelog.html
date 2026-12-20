@@ -1,0 +1,186 @@
+<!--
+{
+  "title": "Changelog — AtlasGit Release Notes & Updates",
+  "description": "AtlasGit release highlights: Atlas AI review and authoring tools, verifiable updates, smoother Lane map and terminal rendering, Conflict Studio refinements and honest platform notes.",
+  "nav": "changelog",
+  "order": 7,
+  "changefreq": "weekly",
+  "priority": 0.8,
+  "keywords": "AtlasGit changelog, AtlasGit release notes, what's new AtlasGit, Git workbench updates, Atlas AI review, Lane map performance, Conflict Studio improvements",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "AtlasGit changelog",
+      "url": "{{SITE_URL}}/changelog",
+      "description": "Release notes and highlights for AtlasGit.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Changelog",
+          "item": "{{SITE_URL}}/changelog"
+        }
+      ]
+    }
+  ],
+  "ogType": "article"
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-changelog">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Changelog</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--amber">Release notes</p>
+      <h1 id="page-title">What’s new in <span class="gradient-text">AtlasGit.</span></h1>
+      <p class="lead">Every release moves the whole workbench forward — Git engine, Conflict Studio, Atlas AI, reliability and packaging. This page highlights the milestones; the full tagged history lives on GitHub.</p>
+      <div class="page-hero__meta">
+        <span>Latest release</span><span class="dot"></span>
+        <span>{{RELEASE_DATE_LONG}}</span><span class="dot"></span>
+        <span><a href="{{RELEASE_PAGE_URL}}" target="_blank" rel="noopener noreferrer">GitHub release ↗</a></span><span class="dot"></span>
+        <span><a href="/feed.xml">RSS feed</a></span>
+      </div>
+      <div class="btn-row page-hero__actions">
+        <a class="btn btn-primary" href="{{DOWNLOAD_URL}}">Download AtlasGit</a>
+        <a class="btn btn-ghost" href="{{GITHUB_RELEASES_URL}}" target="_blank" rel="noopener noreferrer">All GitHub releases</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="changelog">
+        <article class="release release--latest reveal" id="latest-release">
+          <div class="release__head">
+            <h2 class="release__heading">Latest release</h2>
+            <span class="release__date">{{RELEASE_DATE_LONG}}</span>
+          </div>
+          <div class="release__tags">
+            <span class="tag tag--violet">Atlas AI</span>
+            <span class="tag tag--aqua">Git engine</span>
+            <span class="tag tag--green">Performance</span>
+            <span class="tag">Packaging</span>
+          </div>
+          <p class="lead-sm" style="margin-bottom:1rem">A broad refresh: sharper review tools, verifiable one-click updates, smoother Lane map and terminal rendering, and clearer platform notes for Windows and Linux.</p>
+
+          <h3>New Atlas AI review &amp; authoring tools</h3>
+          <ul>
+            <li><strong>Pre-commit staged review</strong> — reviews only your staged diff and returns a ready-to-commit verdict, severity-ordered findings, suggested tests and a commit-message hint. Advisory only; it never commits.</li>
+            <li><strong>Suggest branch name with Atlas AI</strong> — turns a description or the current working diff into a sanitized conventional branch name and prefills the real Create Branch dialog.</li>
+            <li><strong>Explain a file with Atlas AI</strong> — combines <code>git log --follow</code>, the current or revision content and the diff to explain a file’s purpose, risks and follow-ups.</li>
+            <li><strong>Generate .gitignore with Atlas AI</strong> — reads root entries and manifest hints such as <code>package.json</code>, <code>Cargo.toml</code>, <code>pyproject.toml</code> or <code>go.mod</code>. Applying is an explicit button and never stages or commits.</li>
+          </ul>
+
+          <h3>GitHub sign-in &amp; real HTTPS Git authentication</h3>
+          <ul>
+            <li>GitHub browser sign-in through OAuth Device Flow using your own OAuth App or GitHub App Client ID — no shared secret ships with the app.</li>
+            <li>Expiring access tokens renew automatically five minutes before expiry, after a 401 or 403, in a background thread at startup and every ten minutes, and on demand.</li>
+            <li>Connected GitHub tokens are injected into HTTPS clone, fetch, pull, push, prune and remote-branch deletion via a per-command <code>GIT_ASKPASS</code> helper. Tokens never appear on command lines or in logs; SSH remotes remain untouched.</li>
+          </ul>
+
+          <h3>Update checks you can verify</h3>
+          <ul>
+            <li>Startup and periodic update checks against GitHub Releases (including pre-releases). On by default; configurable in Preferences ▸ General.</li>
+            <li>One-click <strong>Download &amp; Install</strong> streams the Windows installer with progress, cancel, retry and three attempts, checks size and PE header, verifies SHA-256 when a checksum asset is attached, then runs a silent install and relaunches AtlasGit.</li>
+            <li><strong>Later</strong>, <strong>Skip this release</strong> and manual checks from Help or the command palette. Optional background fetch stays off by default.</li>
+          </ul>
+
+          <h3>Conflict Studio &amp; history editing</h3>
+          <ul>
+            <li><strong>Revise on Top of Another Branch</strong> wizard previews every commit to replay, warns about files that may conflict and offers optional step-by-step review.</li>
+            <li>Conflict Studio Guide explains each pane and next step in plain language, with manual-edit protection so quick accepts never overwrite your Output.</li>
+            <li>Restructure commits with Atlas AI validates every commit, preserves omitted commits as their own groups, adds co-author trailers and replays through real interactive rebase with conflict-pause support.</li>
+          </ul>
+
+          <h3>Performance &amp; polish</h3>
+          <ul>
+            <li>Lane map scrolling is batched to <code>requestAnimationFrame</code>; SVG edges and nodes are virtualized to the visible viewport.</li>
+            <li>Terminal xterm initialization, async buffer writes and resize handlers are cleaned up on unmount; agent PTY sessions survive font changes.</li>
+            <li>Timers and global listeners across toasts, dialogs, command palette, preferences, Team Server SSO polling, map resizing and panels are cleaned up on unmount.</li>
+          </ul>
+
+          <h3>Packaging &amp; platforms</h3>
+          <ul>
+            <li>Windows x64 NSIS installer is packaged locally; Linux x64 AppImage, DEB and RPM packages are produced by the GitHub Actions release workflow with <code>SHA256SUMS.txt</code>.</li>
+            <li>Windows 10/11 uses the production DPAPI credential vault; Linux CI builds use a local development fallback. macOS is not currently available — the single developer has no Apple hardware or notarization.</li>
+            <li>The update source is configurable in Preferences ▸ General or via <code>ATLAS_UPDATE_REPO</code>.</li>
+          </ul>
+          <p style="font-size:0.82rem;color:var(--muted-2)"><strong>Verification note:</strong> Git operations, Atlas AI flows, updates, OAuth and Agent Sessions are covered by Rust integration tests and mock provider servers; live third-party endpoints still require your own accounts and keys.</p>
+        </article>
+
+        <article class="release reveal" id="localization-notifications">
+          <div class="release__head">
+            <h2 class="release__heading">Localization, notifications &amp; CI</h2>
+            <span class="release__date">18 December 2026</span>
+          </div>
+          <div class="release__tags">
+            <span class="tag tag--blue">Localization</span>
+            <span class="tag">Notifications</span>
+            <span class="tag tag--green">CI</span>
+          </div>
+          <ul>
+            <li>Built-in English, German and French localization with a dependency-free i18n engine; import or drop custom JSON locale files in <code>&lt;dataDir&gt;/locales</code>.</li>
+            <li>Native Windows toast notifications with NotifyIcon balloon fallback, plus optional in-app chimes for operations, AI results and conflicts.</li>
+            <li>GitHub browser sign-in (Device Flow) and automatic token renewal tested against local mock servers.</li>
+            <li>Packaging metadata across package, Cargo and Tauri manifests, plus CI and cross-platform release workflows.</li>
+          </ul>
+        </article>
+
+        <article class="release reveal" id="initial-release">
+          <div class="release__head">
+            <h2 class="release__heading">Initial release</h2>
+            <span class="release__date">18 December 2026</span>
+          </div>
+          <div class="release__tags">
+            <span class="tag tag--aqua">First release</span>
+            <span class="tag">Tauri 2 + Rust</span>
+            <span class="tag">MIT</span>
+          </div>
+          <ul>
+            <li>First Rust and Tauri 2 release of AtlasGit: real Git CLI execution, the virtualized multi-lane Lane map, file, hunk and line staging, and unified and side-by-side diffs.</li>
+            <li>Conflict Studio with Current, Base, Incoming and merged Output panes, optional Atlas AI suggestion, and Continue, Skip and Abort operation controls.</li>
+            <li>Atlas AI provider catalog on your own key, per-feature routing, commit planner, explanations, reviews, conflict suggestions and local usage tracking.</li>
+            <li>Agent Sessions with isolated worktrees and PTY terminals, provider integrations (GitHub, GitLab, Bitbucket, Azure DevOps, Jira, Trello), Radar, Repo Groups, Action Center and the optional self-hosted Team Server client.</li>
+            <li>Profiles, themes, command palette, undo and redo journal, advanced Git operations and local SQLite + Windows DPAPI storage.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="note" style="margin-top:2rem;max-width:880px">
+        <strong>How releases are published:</strong> release tags trigger the <strong>Build &amp; Release</strong> workflow, which builds platform packages and attaches them with a generated checksum file to a GitHub Release. See <a href="/download">Download</a> for the current packages or <a href="{{GITHUB_RELEASES_URL}}" target="_blank" rel="noopener noreferrer">browse every release on GitHub</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

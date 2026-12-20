@@ -1,0 +1,349 @@
+<!--
+{
+  "title": "Compare AtlasGit — AtlasGit vs Hosted Git GUIs & Plain Git CLI",
+  "description": "A plain-language comparison of AtlasGit, a typical hosted Git GUI and the plain Git CLI: privacy, local and offline use, telemetry, pricing, AI, history editing and licensing. Snapshot dated December 2026.",
+  "nav": "compare",
+  "order": 6,
+  "changefreq": "monthly",
+  "priority": 0.8,
+  "keywords": "AtlasGit comparison, local-first Git workbench, hosted Git GUI vs CLI, offline Git client, no telemetry Git client, open source visual Git client, account-free Git client, BYOK AI Git client, self-hosted Team Server",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Compare AtlasGit",
+      "url": "{{SITE_URL}}/compare",
+      "description": "How AtlasGit compares with a typical hosted Git GUI and the plain Git CLI.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AtlasGit",
+        "url": "{{SITE_URL}}/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "{{SITE_URL}}/compare"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is AtlasGit an alternative to a hosted Git GUI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for local Git work. AtlasGit is an MIT-licensed visual Git workbench with no account, no subscription and no locked tiers. Core Git runs locally and works offline, with zero AtlasGit telemetry. A typical hosted Git GUI may still suit teams that want vendor-managed cloud features and bundled services in one subscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AtlasGit replace plain Git on the command line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It complements it. AtlasGit runs your real Git executable with argument arrays, so your config, hooks, SSH keys and credential helpers keep working. Use the Lane map and Conflict Studio when a visual overview helps, and the in-app terminal when a command is faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AtlasGit work offline without an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open repositories, browse history, stage, commit, rebase and resolve conflicts with no internet connection, no login and no licence key. Outbound network requests are used for features you configure — pushing or pulling to your remotes, sending an Atlas AI request after confirmation, integrations you connect or your own Team Server. Update checks contact GitHub Releases and are on by default (configurable in Preferences); optional background fetch is off by default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AtlasGit open source and auditable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The full Tauri 2, Rust, React and TypeScript codebase is public under the MIT License. You can inspect how Git commands are executed, how tokens are encrypted locally and how AI requests are redacted and gated, then build the app yourself from source."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my own AI provider instead of a bundled subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Atlas AI is bring-your-own-key with 36 built-in presets across seven categories, custom presets and local models such as Ollama, LM Studio, vLLM or llama.cpp. Route different feature groups to different providers, review what will be sent and set local usage limits. No AI tokens are resold by AtlasGit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the current limits of AtlasGit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windows 10/11 x64 is the locally packaged target with a DPAPI credential vault. Linux x64 packages are fresh CI builds and use a local development credential fallback. macOS is not currently available because the single developer has no Apple hardware or notarization. Builds are not yet commercially code-signed, so verify SHA-256 checksums from the official GitHub release before installing. Live third-party APIs need your own accounts and keys."
+          }
+        }
+      ]
+    }
+  ]
+}
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+</head>
+<body id="top" class="page-compare">
+<!-- @include header -->
+
+<main id="main-content">
+  <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Compare</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow--green">Choose with your eyes open</p>
+      <h1 id="page-title">AtlasGit versus <span class="gradient-text">the usual routes.</span></h1>
+      <p class="lead">Most Git work happens one of two ways: a hosted Git GUI tied to a vendor account, or the plain Git command line. AtlasGit charts a third route — an MIT-licensed desktop workbench built on the real Git CLI, local-first by default, with core Git working offline, zero AtlasGit telemetry and optional Atlas AI on your own key. Here is an honest look at the trade-offs, grouped by approach rather than by brand.</p>
+      <div class="page-hero__meta">
+        <span>Local-first · Works offline</span><span class="dot"></span>
+        <span>0 AtlasGit telemetry</span><span class="dot"></span>
+        <span>Comparison snapshot: December 2026</span><span class="dot"></span>
+        <span>Generic approaches, no vendor logos</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="table-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__copy">
+          <p class="eyebrow">Side by side</p>
+          <h2 id="table-title">The same job. Different trade-offs.</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>A hosted Git GUI and the Git CLI are both good at what they do. This table simply shows where AtlasGit makes different choices.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap compare-table reveal">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">AtlasGit</th>
+              <th scope="col">A typical hosted Git GUI</th>
+              <th scope="col">Plain Git CLI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>License &amp; pricing</strong></td>
+              <td><span class="yes">MIT, free forever</span> — every feature enabled</td>
+              <td>Often proprietary; free tier plus paid plans and seat-based upgrades</td>
+              <td>Free, open source (GPL v2)</td>
+            </tr>
+            <tr>
+              <td><strong>Vendor account required</strong></td>
+              <td><span class="yes">No</span> — no sign-in, trial or licence key</td>
+              <td><span class="partial">Usually</span> — sign-in required for most features</td>
+              <td><span class="yes">No</span></td>
+            </tr>
+            <tr>
+              <td><strong>Real Git underneath</strong></td>
+              <td><span class="yes">Yes</span> — your Git executable, argument arrays, never a shell</td>
+              <td>Usually — may bundle or manage its own Git build</td>
+              <td>It <em>is</em> Git</td>
+            </tr>
+            <tr>
+              <td><strong>History at a glance</strong></td>
+              <td><span class="yes">Yes</span> — virtualized Lane map with working-tree, stash, branch and tag rows</td>
+              <td>Usually a visual graph behind an account</td>
+              <td>Text output via <code>git log --graph</code></td>
+            </tr>
+            <tr>
+              <td><strong>Where your data lives</strong></td>
+              <td><span class="yes">Local-first by default</span> — repos, keys, logs stay on your machine</td>
+              <td>Local repository plus vendor cloud services and account data</td>
+              <td><span class="yes">Local</span> — unless you add a remote</td>
+            </tr>
+            <tr>
+              <td><strong>AtlasGit-style telemetry</strong></td>
+              <td><span class="yes">0 events</span> — no analytics SDK or usage pings</td>
+              <td>Often includes product analytics or usage reporting</td>
+              <td><span class="yes">None</span> by default</td>
+            </tr>
+            <tr>
+              <td><strong>Works offline for core Git</strong></td>
+              <td><span class="yes">Yes</span> — open, browse, stage, commit, rebase, resolve</td>
+              <td>Often limited or gated behind sign-in</td>
+              <td><span class="yes">Yes</span> for local operations</td>
+            </tr>
+            <tr>
+              <td><strong>Three-way conflict editing</strong></td>
+              <td><span class="yes">Conflict Studio</span> — Current, Base, Incoming, Output, quick accepts</td>
+              <td>Two-pane or plain marker editing in many GUIs</td>
+              <td>Manual editing, or <code>git mergetool</code></td>
+            </tr>
+            <tr>
+              <td><strong>History editing</strong></td>
+              <td><span class="yes">Interactive rebase + Revise on Top wizard</span></td>
+              <td>Varies by product and plan tier</td>
+              <td>Powerful, but interactive todo lists and recovery are manual</td>
+            </tr>
+            <tr>
+              <td><strong>AI assistance</strong></td>
+              <td><span class="yes">Atlas AI</span> — bring your own key, 36 presets, local models, per-feature routing</td>
+              <td>Often bundled credits or vendor AI tied to a subscription</td>
+              <td>None built in</td>
+            </tr>
+            <tr>
+              <td><strong>Parallel coding agents</strong></td>
+              <td><span class="yes">Agent Sessions</span> — isolated worktrees and live PTY terminals</td>
+              <td>Rarely built in</td>
+              <td>Manual worktrees and terminals</td>
+            </tr>
+            <tr>
+              <td><strong>Git hosts &amp; trackers</strong></td>
+              <td><span class="yes">GitHub, GitLab, Bitbucket, Azure DevOps, Jira, Trello</span> with your own tokens</td>
+              <td>Often strongest with the vendor’s own hosting platform</td>
+              <td>Whatever your remote and scripts support</td>
+            </tr>
+            <tr>
+              <td><strong>Team features</strong></td>
+              <td><span class="yes">Optional self-hosted Team Server</span> — RBAC, SSO policy, audit logs</td>
+              <td>Vendor-hosted cloud, usually tied to paid seats</td>
+              <td>Bring your own server and scripts</td>
+            </tr>
+            <tr>
+              <td><strong>Open-source code</strong></td>
+              <td><span class="yes">Yes</span> — MIT, read and build everything</td>
+              <td>Usually proprietary</td>
+              <td><span class="yes">Yes</span> — GPL v2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="font-size:0.76rem;color:var(--muted-2);line-height:1.65;max-width:860px">Comparison snapshot: 20 December 2026. “A typical hosted Git GUI” describes the common commercial pattern of account-tied desktop clients with cloud plans; individual products differ. Sources checked: <a href="https://git-scm.com/docs" target="_blank" rel="noopener noreferrer">Git documentation</a>, <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT License</a>, <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v2</a> and public vendor documentation for common hosted Git desktop tools. AtlasGit is an independent project; third-party names and trademarks belong to their respective owners. Always confirm current features, pricing and terms with any vendor before purchasing.</p>
+
+      <div class="compare-verdict">
+        <article class="mini-card mini-card--green reveal">
+          <h3>Choose AtlasGit if…</h3>
+          <p>You want a local-first, offline-capable visual Git workbench with real CLI execution, a clear three-way Conflict Studio, Atlas AI on your own key, Agent Sessions, zero AtlasGit telemetry, no accounts and inspectable MIT source.</p>
+        </article>
+        <article class="mini-card mini-card--amber reveal" style="--delay:60ms">
+          <h3>A hosted Git GUI may fit better if…</h3>
+          <p>You want vendor-managed cloud services, bundled AI without configuring keys, enterprise procurement and support agreements, all from one subscription.</p>
+        </article>
+        <article class="mini-card mini-card--blue reveal" style="--delay:120ms">
+          <h3>Plain Git CLI may fit better if…</h3>
+          <p>You prefer a keyboard-only terminal workflow, already have a shell routine you trust, or work on machines where you cannot install a desktop app. AtlasGit complements the CLI rather than hiding it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="differences-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__copy">
+          <p class="eyebrow">What sets AtlasGit apart</p>
+          <h2 id="differences-title">Independent implementation. Original work.</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>AtlasGit’s UI copy, iconography, Rust engine, Atlas AI pipeline and Team Server are original work released under the MIT License. Open-source dependencies remain under their own licenses (see the <a href="/terms#third-party">third-party notices</a>).</p>
+        </div>
+      </div>
+      <div class="mini-grid">
+        <article class="mini-card reveal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.8 7.6 7 9 4.2-1.4 7-4.8 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>No plan gates. No trial clock.</h3>
+          <p>Every feature visible in AtlasGit is enabled. There is no upgrade button, no seat count and no upsell prompt. If you want to support the project, star it, file a thoughtful issue or contribute code.</p>
+        </article>
+        <article class="mini-card mini-card--amber reveal" style="--delay:70ms">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Your AI. Your provider. Your bill.</h3>
+          <p>AtlasGit does not resell AI tokens or force a vendor model. Connect 36 presets, point at a local Ollama or vLLM server, and route different feature groups to different models with visible confirmation, redaction and limits.</p>
+        </article>
+        <article class="mini-card mini-card--green reveal" style="--delay:140ms">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 7h5M18.5 4.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h3>Teams without vendor cloud lock-in.</h3>
+          <p>Shared Repo Groups, SSO, Atlas AI policy and audit logs live on a Team Server you host. It is optional, open source and plain Node + SQLite — inspect it, deploy it on your own network and keep your data.</p>
+        </article>
+      </div>
+
+      <div class="note" style="margin-top:1.4rem">
+        <strong>Current limits we are happy to admit:</strong> Windows 10/11 x64 is the locally packaged, DPAPI-backed target. Linux x64 packages are fresh CI builds with a local development credential fallback. macOS is not currently available because the single developer has no Apple hardware or notarization. Builds are not yet commercially code-signed. Atlas AI and integrations require your own accounts, keys or local models. See the <a href="/faq">FAQ</a> for details.
+      </div>
+
+      <div class="page-cta reveal" style="margin-top:2rem">
+        <div>
+          <p class="eyebrow">Try another route</p>
+          <h2>See if AtlasGit fits your workflow.</h2>
+          <p>It is free, MIT licensed, local-first and installs in seconds. If it is not for you, your existing tools and repositories are untouched.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{DOWNLOAD_URL}}">Download AtlasGit</a>
+          <a class="btn btn-ghost" href="/features">Browse features</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare-faq" aria-labelledby="compare-faq-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__copy">
+          <p class="eyebrow">Comparison FAQ</p>
+          <h2 id="compare-faq-title">Quick answers before you switch.</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>Straight answers about using AtlasGit alongside a hosted Git GUI or plain Git.</p>
+          <a class="text-link" href="/faq">Read the full FAQ <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item" name="compare-faq" open>
+          <summary>Is AtlasGit an alternative to a hosted Git GUI?</summary>
+          <div class="faq-item__body"><p>Yes, for local Git work. AtlasGit is an MIT-licensed visual Git workbench with no account, no subscription and no locked tiers. Core Git runs locally and works offline, with zero AtlasGit telemetry. A typical hosted Git GUI may still suit teams that want vendor-managed cloud features and bundled services in one subscription.</p></div>
+        </details>
+        <details class="faq-item" name="compare-faq">
+          <summary>Can AtlasGit replace plain Git on the command line?</summary>
+          <div class="faq-item__body"><p>It complements it. AtlasGit runs your real Git executable with argument arrays, so your config, hooks, SSH keys and credential helpers keep working. Use the Lane map and Conflict Studio when a visual overview helps, and the in-app terminal when a command is faster.</p></div>
+        </details>
+        <details class="faq-item" name="compare-faq">
+          <summary>Does AtlasGit work offline without an account?</summary>
+          <div class="faq-item__body"><p>Yes. Open repositories, browse history, stage, commit, rebase and resolve conflicts with no internet connection, no login and no licence key. Outbound network requests are used for features you configure — pushing or pulling to your remotes, sending an Atlas AI request after confirmation, integrations you connect or your own Team Server. Update checks contact GitHub Releases and are on by default (configurable in Preferences); optional background fetch is off by default.</p></div>
+        </details>
+        <details class="faq-item" name="compare-faq">
+          <summary>Is AtlasGit open source and auditable?</summary>
+          <div class="faq-item__body"><p>Yes. The full Tauri 2, Rust, React and TypeScript codebase is public under the MIT License. You can inspect how Git commands are executed, how tokens are encrypted locally and how AI requests are redacted and gated, then build the app yourself from source.</p></div>
+        </details>
+        <details class="faq-item" name="compare-faq">
+          <summary>Can I use my own AI provider instead of a bundled subscription?</summary>
+          <div class="faq-item__body"><p>Yes. Atlas AI is bring-your-own-key with 36 built-in presets across seven categories, custom presets and local models such as Ollama, LM Studio, vLLM or llama.cpp. Route different feature groups to different providers, review what will be sent and set local usage limits. No AI tokens are resold by AtlasGit.</p></div>
+        </details>
+        <details class="faq-item" name="compare-faq">
+          <summary>What are the current limits of AtlasGit?</summary>
+          <div class="faq-item__body"><p>Windows 10/11 x64 is the locally packaged target with a DPAPI credential vault. Linux x64 packages are fresh CI builds and use a local development credential fallback. macOS is not currently available because the single developer has no Apple hardware or notarization. Builds are not yet commercially code-signed, so verify SHA-256 checksums from the official GitHub release before installing. Live third-party APIs need your own accounts and keys.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- @share-bar -->
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

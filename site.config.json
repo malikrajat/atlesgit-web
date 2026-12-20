@@ -1,0 +1,25 @@
+{
+  "$comment": "Central configuration for the AtlasGit website. Every canonical, sitemap entry, Open Graph tag, CNAME and JSON-LD block is generated from this file and release.json.",
+  "siteUrl": "https://atlesgit.rajatmalik.dev",
+  "siteName": "AtlasGit",
+  "productName": "AtlasGit",
+  "tagline": "Git history, mapped clearly.",
+  "description": "AtlasGit is a free, open-source, local-first visual Git desktop workbench for Windows and Linux. Core Git runs locally and works offline, with no AtlasGit account and zero AtlasGit telemetry. Repositories, commits, diffs, keys, settings and logs stay on your machine by default. Network access is used for the features you configure, such as remotes, integrations, AI providers or an optional self-hosted team server, plus configurable update checks against GitHub Releases and optional background fetch (off by default).",
+  "shortDescription": "Open-source, local-first visual Git desktop workbench. Git history, mapped clearly — zero AtlasGit telemetry, no account.",
+  "themeColor": "#07100e",
+  "contactEmail": "contact@rajatmalik.dev",
+  "githubUrl": "https://github.com/malikrajat/AtlasGit",
+  "githubReleasesUrl": "https://github.com/malikrajat/AtlasGit/releases/latest",
+  "portfolioUrl": "https://rajatmalik.dev/",
+  "linkedinUrl": "https://www.linkedin.com/in/errajatmalik/",
+  "developerName": "Rajat Malik",
+  "license": "MIT",
+  "sourceBranch": "main",
+  "ogImage": "/assets/img/brand/og-image.jpg",
+  "ogImageWidth": 1200,
+  "ogImageHeight": 630,
+  "contentUpdated": "2026-12-20",
+  "analytics": {
+    "enabled": false
+  }
+}
