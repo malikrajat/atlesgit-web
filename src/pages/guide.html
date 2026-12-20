@@ -1,18 +1,18 @@
 <!--
 {
   "title": "User Guide — Using the AtlasGit Visual Git Workbench",
-  "description": "Learn AtlasGit: open a repository, read the Lane map, stage, resolve conflicts in Conflict Studio, rebase with Revise on Top, set up Atlas AI and run Agent Sessions in isolated worktrees.",
+  "description": "Learn AtlasGit: open a repository, read the Lane map, stage, resolve conflicts in Conflict Studio, rebase with Revise on Top, set up Atlas AI and run Agent Tideboard in isolated worktrees.",
   "nav": "guide",
   "order": 5,
   "changefreq": "monthly",
   "priority": 0.85,
-  "keywords": "AtlasGit guide, how to use AtlasGit, Lane map tutorial, Conflict Studio guide, Atlas AI setup, Agent Sessions worktree guide, local-first Git workbench, offline Git client, visual Git guide, interactive rebase guide, self-hosted Team Server guide",
+  "keywords": "AtlasGit guide, how to use AtlasGit, Lane map tutorial, Conflict Studio guide, Atlas AI setup, Agent Tideboard worktree guide, local-first Git workbench, offline Git client, visual Git guide, interactive rebase guide, self-hosted Team Server guide",
   "schema": [
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "AtlasGit user guide",
-      "description": "A practical guide to every major AtlasGit workflow, from opening a repository to Conflict Studio, Atlas AI setup, Agent Sessions and the optional Team Server.",
+      "description": "A practical guide to every major AtlasGit workflow, from opening a repository to Conflict Studio, Atlas AI setup, Agent Tideboard and the optional Team Server.",
       "inLanguage": "en",
       "url": "{{SITE_URL}}/guide",
       "author": {
@@ -67,7 +67,7 @@
       </nav>
       <p class="eyebrow eyebrow--green">User guide · Local-first</p>
       <h1 id="page-title">From first open to <span class="gradient-text">confident merge.</span></h1>
-      <p class="lead">AtlasGit is a visual layer over the real Git CLI — not a replacement for it — and it runs core Git <strong>on your own machine</strong>. Core Git workflows work offline. This guide walks through installation, the repository view, everyday Git operations, Conflict Studio, Atlas AI setup, Agent Sessions, integrations and the optional Team Server.</p>
+      <p class="lead">AtlasGit is a visual layer over the real Git CLI — not a replacement for it — and it runs core Git <strong>on your own machine</strong>. Core Git workflows work offline. This guide walks through installation, the repository view, everyday Git operations, Conflict Studio, Atlas AI setup, Agent Tideboard, integrations and the optional Team Server.</p>
       <div class="page-hero__meta">
         <span>Local-first · Works offline</span><span class="dot"></span>
         <span>0 AtlasGit telemetry</span><span class="dot"></span>
@@ -90,7 +90,7 @@
             <li><a href="#conflicts">5. Conflict Studio</a></li>
             <li><a href="#rebase">6. Interactive rebase &amp; Revise on Top</a></li>
             <li><a href="#ai">7. Atlas AI setup</a></li>
-            <li><a href="#agents">8. Agent Sessions</a></li>
+            <li><a href="#agents">8. Agent Tideboard</a></li>
             <li><a href="#integrations">9. Integrations</a></li>
             <li><a href="#team">10. Optional Team Server</a></li>
             <li><a href="#shortcuts">11. Shortcuts &amp; preferences</a></li>
@@ -117,13 +117,13 @@
           <h2 id="repository-view" class="guide-section">2. Repository view tour</h2>
           <ul>
             <li><strong>Title bar &amp; menus</strong> — File, Edit, View and Help menus; open tabs with a <strong>+</strong> button; team server indicator, notifications, Preferences gear and the profile switcher.</li>
-            <li><strong>Toolbar</strong> — repository and branch selectors, Undo, Redo, Pull, Push, Branch, Stash, Pop, Terminal, Actions (command palette) and Lane map search.</li>
-            <li><strong>Left panel</strong> — toggle between <strong>List</strong> (branches, remotes, stashes, worktrees, tags, submodules, integration links) and <strong>Agents</strong> (Agent Session cards). Includes a quick filter and section visibility options.</li>
+            <li><strong>Toolbar</strong> — repository and branch selectors, Undo, Redo, Pull, Push, Branch, Stash, Unstash, Terminal, Actions (command palette) and Lane map search.</li>
+            <li><strong>Left panel</strong> — toggle between <strong>References</strong> (branches, remotes, stashes, worktrees, tags, submodules, integration links) and <strong>Agent Tideboard</strong> (agent run cards). Includes a quick filter and section visibility options.</li>
             <li><strong>Center Lane map</strong> — multi-lane history with branch and tag chips, author, date, plus stash and working-tree rows. Use <kbd>Ctrl+F</kbd> to search commits, or the filter and column controls on the toolbar.</li>
             <li><strong>Right panel</strong> — working changes and the commit planner, or commit details for the selected commit. Badges at the top show in-progress operations such as merge or rebase.</li>
             <li><strong>Status bar</strong> — repository and branch context, change counts, operation status, panel toggles, zoom controls and repository status.</li>
           </ul>
-          <div class="note note--violet"><strong>Command palette:</strong> press <kbd>Ctrl+P</kbd> to search and run any command, from creating a branch or applying a patch to opening Preferences or an Agent Session.</div>
+          <div class="note note--violet"><strong>Command palette:</strong> press <kbd>Ctrl+P</kbd> to search and run any command, from creating a branch or applying a patch to opening Preferences or a new Agent Run.</div>
 
           <h2 id="staging" class="guide-section">3. Stage, diff &amp; commit</h2>
           <p>Select the <strong>Working tree</strong> row in the Lane map (or stay on it after refresh) to work with uncommitted changes. The right panel lists unstaged, staged, conflicted and resolved files. Switch between <strong>Path</strong> and <strong>Tree</strong> views to navigate large changesets.</p>
@@ -185,13 +185,13 @@
           </ul>
           <div class="note"><strong>What is sent?</strong> Only the prompt context each feature needs plus your question. Secret redaction strips PEM keys, common token formats and password or API-key assignments before sending. Nothing is sent through an AtlasGit server — requests go directly from your machine to the provider base URL you configured.</div>
 
-          <h2 id="agents" class="guide-section">8. Agent Sessions in worktrees</h2>
-          <p>The <strong>Agents</strong> view (left panel toggle) lets you start and supervise coding agents without disturbing your main working tree.</p>
+          <h2 id="agents" class="guide-section">8. Agent Tideboard in worktrees</h2>
+          <p>The <strong>Agent Tideboard</strong> view (left panel toggle) lets you start and supervise coding agents without disturbing your main working tree.</p>
           <ol class="steps">
-            <li><div><strong>Start a session</strong>Click <strong>New Agent Session</strong> (or the <strong>+</strong> button). Choose a branch name, base branch, coding agent (Claude Code, Codex CLI, Gemini CLI, OpenCode, or a custom command) and optional setup commands.</div></li>
+            <li><div><strong>Start a run</strong>Click <strong>New Agent Run</strong> (or the <strong>+</strong> button). Choose a branch name, base branch, coding agent (Claude Code, Codex CLI, Gemini CLI, OpenCode, or a custom command) and optional setup commands.</div></li>
             <li><div><strong>Work in isolation</strong>AtlasGit creates a worktree and branch under the app-data <code>worktrees/</code> folder and launches the agent in a real PTY terminal. Its status card shows branch, folder, runtime status, diff counts and actions.</div></li>
-            <li><div><strong>Supervise</strong>Open <strong>Terminal</strong> to watch or type into the session, <strong>Restart</strong> or <strong>Stop</strong> it, or <strong>Review</strong> to open the worktree as a repository tab.</div></li>
-            <li><div><strong>Deliver or clean up</strong>Use <strong>Push</strong> or <strong>PR</strong> when the work is ready. <strong>Remove</strong> deletes the session and worktree after confirmation. If uncommitted changes remain, AtlasGit refuses silently destructive cleanup and asks before forcing — your branch is preserved either way.</div></li>
+            <li><div><strong>Supervise</strong>Open <strong>Terminal</strong> to watch or type into the run, <strong>Restart</strong> or <strong>Stop</strong> it, or <strong>Review</strong> to open the worktree as a repository tab.</div></li>
+            <li><div><strong>Deliver or clean up</strong>Use <strong>Push</strong> or <strong>PR</strong> when the work is ready. <strong>Remove</strong> deletes the run and worktree after confirmation. If uncommitted changes remain, AtlasGit refuses silently destructive cleanup and asks before forcing — your branch is preserved either way.</div></li>
           </ol>
 
           <h2 id="integrations" class="guide-section">9. Integrations, Radar &amp; Action Center</h2>

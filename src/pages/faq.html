@@ -1,12 +1,12 @@
 <!--
 {
   "title": "FAQ — AtlasGit Visual Git Workbench Questions Answered",
-  "description": "Answers about AtlasGit privacy, offline use, licensing, Atlas AI, Conflict Studio, Agent Sessions, integrations, platforms and updates.",
+  "description": "Answers about AtlasGit privacy, offline use, licensing, Atlas AI, Conflict Studio, Agent Tideboard, integrations, platforms and updates.",
   "nav": "faq",
   "order": 8,
   "changefreq": "monthly",
   "priority": 0.8,
-  "keywords": "AtlasGit FAQ, AtlasGit privacy, AtlasGit offline, Atlas AI FAQ, Conflict Studio FAQ, Agent Sessions FAQ, local-first Git workbench, open source Git client questions",
+  "keywords": "AtlasGit FAQ, AtlasGit privacy, AtlasGit offline, Atlas AI FAQ, Conflict Studio FAQ, Agent Tideboard FAQ, local-first Git workbench, open source Git client questions",
   "schema": [
     {
       "@context": "https://schema.org",
@@ -57,7 +57,7 @@
           "name": "What if I don't want AI at all?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Simply leave Atlas AI disabled. No provider is configured out of the box and no AI request is made until you add a provider and start an AI action. Git operations, the Lane map, Conflict Studio, rebases, Agent Sessions, integrations and the Team Server all work without AI."
+            "text": "Simply leave Atlas AI disabled. No provider is configured out of the box and no AI request is made until you add a provider and start an AI action. Git operations, the Lane map, Conflict Studio, rebases, Agent Tideboard, integrations and the Team Server all work without AI."
           }
         },
         {
@@ -102,10 +102,10 @@
         },
         {
           "@type": "Question",
-          "name": "Which coding agents can run in Agent Sessions?",
+          "name": "Which coding agents can run in Agent Tideboard?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AtlasGit auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on your PATH, and also supports any custom command. Each Agent Session gets its own worktree, branch, setup commands and real PTY terminal. Vendor CLIs must already be installed and authenticated on your machine; they are not bundled."
+            "text": "AtlasGit auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on your PATH, and also supports any custom command. Each agent run gets its own worktree, branch, setup commands and real PTY terminal. Vendor CLIs must already be installed and authenticated on your machine; they are not bundled."
           }
         },
         {
@@ -153,7 +153,7 @@
           "name": "How does AtlasGit compare with other Git tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AtlasGit is an independent, MIT-licensed workbench built on the real Git CLI. It combines a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Sessions in isolated worktrees and an optional self-hosted Team Server. See the comparison page for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI."
+            "text": "AtlasGit is an independent, MIT-licensed workbench built on the real Git CLI. It combines a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Tideboard in isolated worktrees and an optional self-hosted Team Server. See the comparison page for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI."
           }
         },
         {
@@ -206,7 +206,7 @@
       </nav>
       <p class="eyebrow eyebrow--green">Frequently asked questions</p>
       <h1 id="page-title">Straight answers about <span class="gradient-text">AtlasGit.</span></h1>
-      <p class="lead">Privacy, offline use, licensing, Atlas AI, Conflict Studio, Agent Sessions, integrations and platform support — in plain language. If something is missing, <a href="/contact">ask the developer</a>.</p>
+      <p class="lead">Privacy, offline use, licensing, Atlas AI, Conflict Studio, Agent Tideboard, integrations and platform support — in plain language. If something is missing, <a href="/contact">ask the developer</a>.</p>
       <div class="page-hero__meta">
         <span>Local-first · Works offline</span><span class="dot"></span>
         <span>0 AtlasGit telemetry</span><span class="dot"></span>
@@ -240,7 +240,7 @@
         </details>
         <details class="faq-item" name="faq">
           <summary>What if I don't want AI at all?</summary>
-          <div class="faq-item__body"><p>Simply leave Atlas AI disabled. No provider is configured out of the box and no AI request is made until you add a provider and start an AI action. Git operations, the Lane map, Conflict Studio, rebases, Agent Sessions, integrations and the Team Server all work without AI.</p></div>
+          <div class="faq-item__body"><p>Simply leave Atlas AI disabled. No provider is configured out of the box and no AI request is made until you add a provider and start an AI action. Git operations, the Lane map, Conflict Studio, rebases, Agent Tideboard, integrations and the Team Server all work without AI.</p></div>
         </details>
         <details class="faq-item" name="faq">
           <summary>What can Atlas AI actually do?</summary>
@@ -263,8 +263,8 @@
           <div class="faq-item__body"><p>Conflict Studio reads the real index stages from Git — <code>:1:</code> Base, <code>:2:</code> Current and <code>:3:</code> Incoming — and shows them beside one another above an editable Output. For each conflict block you can accept Current, Incoming, Both or Base; manual edits disable quick accepts so your text is protected. <strong>Save &amp; Mark Resolved</strong> writes the file and runs <code>git add</code> only after conflict markers are gone. Continue, Skip and Abort drive the real Git operation. Optional Atlas AI suggestions are reviewed and applied explicitly before saving.</p></div>
         </details>
         <details class="faq-item" name="faq">
-          <summary>Which coding agents can run in Agent Sessions?</summary>
-          <div class="faq-item__body"><p>AtlasGit auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on your <code>PATH</code>, and also supports any custom command. Each Agent Session gets its own worktree, branch, setup commands and real PTY terminal. Vendor CLIs must already be installed and authenticated on your machine; they are not bundled.</p></div>
+          <summary>Which coding agents can run in Agent Tideboard?</summary>
+          <div class="faq-item__body"><p>AtlasGit auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on your <code>PATH</code>, and also supports any custom command. Each agent run gets its own worktree, branch, setup commands and real PTY terminal. Vendor CLIs must already be installed and authenticated on your machine; they are not bundled.</p></div>
         </details>
         <details class="faq-item" name="faq">
           <summary>Which Git hosts and issue trackers integrate?</summary>
@@ -288,7 +288,7 @@
         </details>
         <details class="faq-item" name="faq">
           <summary>How does AtlasGit compare with other Git tools?</summary>
-          <div class="faq-item__body"><p>AtlasGit is an independent, MIT-licensed workbench built on the real Git CLI. It combines a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Sessions in isolated worktrees and an optional self-hosted Team Server. See the <a href="/compare">comparison page</a> for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI.</p></div>
+          <div class="faq-item__body"><p>AtlasGit is an independent, MIT-licensed workbench built on the real Git CLI. It combines a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Tideboard in isolated worktrees and an optional self-hosted Team Server. See the <a href="/compare">comparison page</a> for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI.</p></div>
         </details>
         <details class="faq-item" name="faq">
           <summary>How can I contribute or report a bug?</summary>

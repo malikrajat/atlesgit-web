@@ -1,12 +1,12 @@
 <!--
 {
   "title": "Features — AtlasGit Visual Git Workbench",
-  "description": "Explore AtlasGit: the Lane map history view, Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Sessions in worktrees, Radar, Repo Groups, Action Center and an optional self-hosted Team Server.",
+  "description": "Explore AtlasGit: the Lane map history view, Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, Agent Tideboard in worktrees, Radar, Repo Groups, Action Center and an optional self-hosted Team Server.",
   "nav": "features",
   "order": 2,
   "changefreq": "monthly",
   "priority": 0.9,
-  "keywords": "AtlasGit features, Lane map, Conflict Studio, Atlas AI, Agent Sessions, Radar, Repo Groups, Action Center, Team Server, local-first Git workbench, offline Git client, open source Git GUI, BYOK AI Git assistant",
+  "keywords": "AtlasGit features, Lane map, Conflict Studio, Atlas AI, Agent Tideboard, Radar, Repo Groups, Action Center, Team Server, local-first Git workbench, offline Git client, open source Git GUI, BYOK AI Git assistant",
   "schema": [
     {
       "@context": "https://schema.org",
@@ -64,7 +64,7 @@
       </nav>
       <p class="eyebrow eyebrow--green">The full feature survey · Local-first by default</p>
       <h1 id="page-title">Every Git workflow, <span class="gradient-text">charted on one canvas.</span></h1>
-      <p class="lead">AtlasGit pairs the pace of a native desktop app with the depth of a serious Git workbench — and runs <strong>on your own machine</strong>. Real Git execution, a Lane map you can read at a glance, Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, and isolated worktrees for Agent Sessions. Core Git works offline, with zero AtlasGit telemetry, no accounts and no feature gates.</p>
+      <p class="lead">AtlasGit pairs the pace of a native desktop app with the depth of a serious Git workbench — and runs <strong>on your own machine</strong>. Real Git execution, a Lane map you can read at a glance, Conflict Studio, interactive rebase and Revise on Top, Atlas AI on your own key, and isolated worktrees for Agent Tideboard. Core Git works offline, with zero AtlasGit telemetry, no accounts and no feature gates.</p>
       <div class="page-hero__meta">
         <span>Local-first · Works offline</span><span class="dot"></span>
         <span>0 AtlasGit telemetry</span><span class="dot"></span>
@@ -83,7 +83,7 @@
         <a href="#lane-map">Lane map &amp; staging</a>
         <a href="#conflicts">Conflict Studio &amp; rebase</a>
         <a href="#ai">Atlas AI</a>
-        <a href="#agents">Agent Sessions</a>
+        <a href="#agents">Agent Tideboard</a>
         <a href="#integrations">Integrations, Radar &amp; Action Center</a>
         <a href="#team">Team Server</a>
         <a href="#local">Local-first &amp; offline</a>
@@ -288,17 +288,17 @@
     <div class="container">
       <div class="feature-detail reveal">
         <figure class="feature-detail__media">
-          <img src="/assets/img/screenshots/agents-worktrees.webp" srcset="/assets/img/screenshots/agents-worktrees-800.webp 800w, /assets/img/screenshots/agents-worktrees.webp 1432w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 560px" width="1432" height="1055" alt="AtlasGit Agents panel showing a running coding-agent session card in its own worktree with review, terminal, restart, stop, push, PR and remove controls." loading="lazy" decoding="async">
-          <figcaption>Each Agent Session runs in its own worktree, on its own branch, with a live PTY terminal.</figcaption>
+          <img src="/assets/img/screenshots/agents-worktrees.webp" srcset="/assets/img/screenshots/agents-worktrees-800.webp 800w, /assets/img/screenshots/agents-worktrees.webp 1432w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 560px" width="1432" height="1055" alt="AtlasGit Agent Tideboard panel showing a running agent run card in its own worktree with review, terminal, restart, stop, push, PR and remove controls." loading="lazy" decoding="async">
+          <figcaption>Each agent run gets its own worktree, on its own branch, with a live PTY terminal.</figcaption>
         </figure>
         <div class="feature-detail__copy">
-          <p class="eyebrow eyebrow--green">Agent Sessions &amp; worktrees</p>
+          <p class="eyebrow eyebrow--green">Agent Tideboard &amp; worktrees</p>
           <h2 id="agents-title">Give every agent its own trail.</h2>
-          <p>Open the Agents view and start a coding agent in a dedicated worktree. Your working tree stays untouched while the agent works on a separate branch — then review the result, open a PR or clean up in one place.</p>
+          <p>Open Agent Tideboard and start a coding agent in a dedicated worktree. Your working tree stays untouched while the agent works on a separate branch — then review the result, open a PR or clean up in one place.</p>
           <ul class="feature-checks">
             <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Auto-detects Claude Code, Codex CLI, Gemini CLI and OpenCode on PATH, or run any custom command</li>
             <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Real PTY terminal with setup commands, resize, buffer replay, restart and stop</li>
-            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Per-session status card with Review, Terminal, Restart, Stop, Push, PR and Remove</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Per-run status card with Review, Terminal, Restart, Stop, Push, PR and Remove</li>
             <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Dirty worktrees are protected — force cleanup asks first, and the branch is preserved</li>
           </ul>
         </div>

@@ -613,7 +613,7 @@ const manifest = {
   screenshots: [
     { src: '/assets/img/screenshots/lane-map.webp', sizes: '1600x912', type: 'image/webp', form_factor: 'wide', label: 'Lane map and repository view' },
     { src: '/assets/img/screenshots/conflict-studio.webp', sizes: '1600x912', type: 'image/webp', form_factor: 'wide', label: 'Conflict Studio with Current, Base and Incoming panes' },
-    { src: '/assets/img/screenshots/agents-worktrees.webp', sizes: '1432x1055', type: 'image/webp', form_factor: 'wide', label: 'Agent Sessions in isolated worktrees' },
+    { src: '/assets/img/screenshots/agents-worktrees.webp', sizes: '1432x1055', type: 'image/webp', form_factor: 'wide', label: 'Agent Tideboard in isolated worktrees' },
   ],
   shortcuts: [
     { name: 'Download AtlasGit', short_name: 'Download', url: '/download', icons: [{ src: '/assets/img/brand/icon-192.png', sizes: '192x192' }] },
@@ -685,7 +685,7 @@ const siteFacts = {
     'Conflict Studio with Current, Base, Incoming and merged Output panes',
     'Interactive rebase, Revise on Top and history editing',
     'Atlas AI: bring-your-own-key assistance with 36 provider presets, 7 categories, per-feature routing and local model support',
-    'Agent Sessions: coding agents in isolated worktrees with live PTY terminals',
+    'Agent Tideboard: coding agents in isolated worktrees with live PTY terminals',
     'GitHub, GitLab, Bitbucket, Azure DevOps, Jira and Trello integrations, plus Radar, Repo Groups and Action Center',
     'Optional self-hosted Team Server with RBAC, SSO policies, audit logs and analytics',
     'MIT licensed, no account, no paywall, zero AtlasGit telemetry and offline core Git workflows',
@@ -734,7 +734,7 @@ const llmsTxt = `# AtlasGit
 
 > AtlasGit is a free, open-source, local-first visual Git desktop workbench for Windows and Linux. Git history, mapped clearly. Core Git runs locally and works offline, with zero AtlasGit telemetry and no account. Repositories, commits, diffs, keys, settings and logs stay on your computer by default. Network access is used for features you configure — remotes, integrations, AI providers or an optional self-hosted team server — plus configurable update checks against GitHub Releases and optional background fetch (off by default).
 
-AtlasGit is built with Tauri 2, Rust, React and SQLite. It executes real Git CLI operations and includes the Lane map multi-lane history view, file/hunk/line staging, Conflict Studio with three-way Current/Base/Incoming panes, interactive rebase and Revise on Top, Atlas AI (bring-your-own-key assistance with 36 provider presets, per-feature routing and local models), Agent Sessions in isolated worktrees with PTY terminals, Git host and issue tracker integrations with Radar, Repo Groups and Action Center, and an optional self-hosted Team Server. It is MIT licensed and created by Rajat Malik.
+AtlasGit is built with Tauri 2, Rust, React and SQLite. It executes real Git CLI operations and includes the Lane map multi-lane history view, file/hunk/line staging, Conflict Studio with three-way Current/Base/Incoming panes, interactive rebase and Revise on Top, Atlas AI (bring-your-own-key assistance with 36 provider presets, per-feature routing and local models), Agent Tideboard in isolated worktrees with PTY terminals, Git host and issue tracker integrations with Radar, Repo Groups and Action Center, and an optional self-hosted Team Server. It is MIT licensed and created by Rajat Malik.
 
 ## Key facts
 

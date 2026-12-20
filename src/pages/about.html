@@ -137,7 +137,7 @@
             <li><strong>A multi-lane Lane map.</strong> History reads like a chart: branches, merges, tags, stash rows and working changes on virtualized lanes that stay quick on large repositories.</li>
             <li><strong>Conflict Studio.</strong> Instead of two panes and guesswork, AtlasGit reads Current, Base and Incoming from Git’s index stages, puts them beside an editable Output and gives every conflict block one-click choices.</li>
             <li><strong>Atlas AI only on your terms.</strong> There are no bundled AI credits and no vendor AI account. Connect 36 built-in provider presets — or a local Ollama, LM Studio, vLLM or llama.cpp endpoint — with your own key, route feature groups independently, redact secrets and approve every action.</li>
-            <li><strong>Agent Sessions alongside your repository.</strong> Coding agents work on isolated branches and worktrees with live PTY terminals, so your own working tree stays undisturbed while you review the branch next to the Lane map.</li>
+            <li><strong>Agent Tideboard alongside your repository.</strong> Coding agents work on isolated branches and worktrees with live PTY terminals, so your own working tree stays undisturbed while you review the branch next to the Lane map.</li>
             <li><strong>Local-first by default, no vendor cloud.</strong> Repositories, commits, diffs, keys, settings and logs stay on your machine by default. Profiles, metadata, preferences, usage history and logs live in local SQLite, credentials are encrypted with Windows DPAPI on Windows, and core Git works offline. Network access is used for features you configure — remotes, integrations, Atlas AI providers, an optional Team Server — plus configurable GitHub Releases update checks and optional background fetch (off by default).</li>
             <li><strong>Native and lean.</strong> Tauri 2 and Rust mean no Electron and no bundled Node.js runtime. Release builds of the Windows app run at roughly a 30 MB working set, excluding OS-managed WebView2 helpers.</li>
           </ul>
@@ -148,7 +148,7 @@
               <thead><tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr></thead>
               <tbody>
                 <tr><td><strong>Desktop shell</strong></td><td>Tauri 2 + WebView2</td><td>Native window, IPC bridge, single <code>atlas_call</code> command, event stream</td></tr>
-                <tr><td><strong>Engine</strong></td><td>Rust</td><td>Git orchestration, staging, diffs, conflict parsing, rebase plans, Gitflow, undo and redo, providers, Atlas AI, PTY Agent Sessions, updater, SQLite, DPAPI vault</td></tr>
+                <tr><td><strong>Engine</strong></td><td>Rust</td><td>Git orchestration, staging, diffs, conflict parsing, rebase plans, Gitflow, undo and redo, providers, Atlas AI, Agent Tideboard (PTY agent runs), updater, SQLite, DPAPI vault</td></tr>
                 <tr><td><strong>UI</strong></td><td>React 19 + TypeScript + Vite</td><td>Lane map, diffs, Conflict Studio, commit planner, Atlas AI, Radar, Repo Groups, Action Center, Preferences, localization</td></tr>
                 <tr><td><strong>Data</strong></td><td>SQLite + DPAPI</td><td>Per-profile settings, layout, repo registry, undo journal, AI usage, encrypted secrets</td></tr>
                 <tr><td><strong>Team Server</strong></td><td>Node + Fastify + SQLite (optional)</td><td>Organizations, RBAC, shared Repo Groups, SSO configuration, Atlas AI policy, audit logs, analytics</td></tr>

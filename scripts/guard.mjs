@@ -28,6 +28,8 @@ const COMPETITOR_TERMS = [
 ]
 
 const LEGACY_FEATURE_TERMS = [
+  t('agent ', 'sessions'),
+  t('agent ', 'session'),
   t('copi', 'lot'),
   t('graph', '-', 'workspace'),
   t('workspace', '-', 'wip'),

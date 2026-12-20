@@ -1,12 +1,12 @@
 <!--
 {
   "title": "AtlasGit — Git history, mapped clearly",
-  "description": "Free, open-source, local-first visual Git workbench for Windows and Linux. Map every branch with the Lane map, settle conflicts in Conflict Studio, add Atlas AI on your own key, and run Agent Sessions in isolated worktrees. Core Git works offline, with zero AtlasGit telemetry and no account.",
+  "description": "Free, open-source, local-first visual Git workbench for Windows and Linux. Map every branch with the Lane map, settle conflicts in Conflict Studio, add Atlas AI on your own key, and run Agent Tideboard in isolated worktrees. Core Git works offline, with zero AtlasGit telemetry and no account.",
   "nav": "home",
   "order": 1,
   "changefreq": "weekly",
   "priority": 1,
-  "keywords": "AtlasGit, visual Git workbench, local-first Git client, offline Git client, open source Git GUI, account-free Git client, Lane map, Conflict Studio, Atlas AI, bring your own key AI, Agent Sessions, Radar, Repo Groups, Windows Git client, Linux Git client",
+  "keywords": "AtlasGit, visual Git workbench, local-first Git client, offline Git client, open source Git GUI, account-free Git client, Lane map, Conflict Studio, Atlas AI, bring your own key AI, Agent Tideboard, Radar, Repo Groups, Windows Git client, Linux Git client",
   "schema": [
     {
       "@context": "https://schema.org",
@@ -54,7 +54,7 @@
       "@type": "SoftwareApplication",
       "name": "AtlasGit",
       "url": "{{SITE_URL}}/",
-      "description": "A free, open-source, local-first visual Git desktop workbench built with Tauri 2, Rust and React. Core Git runs locally and works offline, with zero AtlasGit telemetry and no account. Real Git CLI operations, a virtualized Lane map, staging and diffs, Conflict Studio, interactive rebase and Revise on Top, Atlas AI with 36 provider presets, Agent Sessions in isolated worktrees and an optional self-hosted Team Server.",
+      "description": "A free, open-source, local-first visual Git desktop workbench built with Tauri 2, Rust and React. Core Git runs locally and works offline, with zero AtlasGit telemetry and no account. Real Git CLI operations, a virtualized Lane map, staging and diffs, Conflict Studio, interactive rebase and Revise on Top, Atlas AI with 36 provider presets, Agent Tideboard in isolated worktrees and an optional self-hosted Team Server.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Visual Git desktop workbench",
       "operatingSystem": "Windows 10, Windows 11, Linux",
@@ -87,7 +87,7 @@
         "Interactive rebase, Revise on Top, cherry-pick, revert, reset, stash, tags, bisect, worktrees and submodules",
         "Atlas AI: bring-your-own-key assistance with 36 built-in provider presets, 7 categories, local models and per-feature provider routing",
         "Advisory AI plans validated against a fixed action whitelist and executed only after approval",
-        "Agent Sessions: coding agents in isolated worktrees with live PTY terminals",
+        "Agent Tideboard: coding agents in isolated worktrees with live PTY terminals",
         "GitHub, GitLab, Bitbucket, Azure DevOps, Jira and Trello integrations, plus Radar, Repo Groups and Action Center",
         "Optional self-hosted Team Server with RBAC, shared repo groups, SSO policies, audit logs and analytics",
         "Local SQLite storage and Windows DPAPI credential encryption",
@@ -110,7 +110,7 @@
         "url": "https://rajatmalik.dev/"
       },
       "copyrightYear": 2026,
-      "keywords": "visual Git workbench, local-first, offline Git, open source, MIT, Atlas AI, Conflict Studio, Lane map, Agent Sessions"
+      "keywords": "visual Git workbench, local-first, offline Git, open source, MIT, Atlas AI, Conflict Studio, Lane map, Agent Tideboard"
     },
     {
       "@context": "https://schema.org",
@@ -169,7 +169,7 @@
           "name": "How does AtlasGit compare with other Git tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AtlasGit is an MIT-licensed, local-first workbench built on the real Git CLI. It pairs a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, optional Atlas AI on your own key, Agent Sessions and an optional self-hosted Team Server. See the comparison page for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI."
+            "text": "AtlasGit is an MIT-licensed, local-first workbench built on the real Git CLI. It pairs a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, optional Atlas AI on your own key, Agent Tideboard and an optional self-hosted Team Server. See the comparison page for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI."
           }
         }
       ]
@@ -399,10 +399,10 @@
       <div class="ticker reveal" aria-label="Capabilities built into AtlasGit">
         <div class="ticker__track">
           <ul>
-            <li>Local-first</li><li>Repo data stays local</li><li>0 AtlasGit telemetry</li><li>Works offline</li><li>No account</li><li>Lane map history</li><li>Conflict Studio</li><li>Atlas AI · BYOK</li><li>Agent Sessions</li><li>Radar &amp; Repo Groups</li><li>Action Center</li><li>Open source · MIT</li>
+            <li>Local-first</li><li>Repo data stays local</li><li>0 AtlasGit telemetry</li><li>Works offline</li><li>No account</li><li>Lane map history</li><li>Conflict Studio</li><li>Atlas AI · BYOK</li><li>Agent Tideboard</li><li>Radar &amp; Repo Groups</li><li>Action Center</li><li>Open source · MIT</li>
           </ul>
           <ul aria-hidden="true">
-            <li>Local-first</li><li>Repo data stays local</li><li>0 AtlasGit telemetry</li><li>Works offline</li><li>No account</li><li>Lane map history</li><li>Conflict Studio</li><li>Atlas AI · BYOK</li><li>Agent Sessions</li><li>Radar &amp; Repo Groups</li><li>Action Center</li><li>Open source · MIT</li>
+            <li>Local-first</li><li>Repo data stays local</li><li>0 AtlasGit telemetry</li><li>Works offline</li><li>No account</li><li>Lane map history</li><li>Conflict Studio</li><li>Atlas AI · BYOK</li><li>Agent Tideboard</li><li>Radar &amp; Repo Groups</li><li>Action Center</li><li>Open source · MIT</li>
           </ul>
         </div>
       </div>
@@ -544,7 +544,7 @@
 │  ├─ git/ · real Git CLI, argument arrays, no shell
 │  ├─ services/ai.rs · Atlas AI · routing, redaction, usage
 │  ├─ services/providers.rs · GitHub, GitLab, Bitbucket, Azure, Jira, Trello
-│  ├─ services/agents.rs · portable-pty sessions + worktrees
+│  ├─ services/agents.rs · portable-pty agent runs + worktrees
 │  └─ store.rs · SQLite + <span class="t-amber">DPAPI</span> credential vault
 └─ <span class="t-blue">React 19 renderer</span> · TypeScript + Vite
    └─ <span class="t-green">✗ analytics   ✗ vendor cloud   ✗ account server</span>
@@ -666,7 +666,7 @@
         <article class="bento-card glow-card reveal" style="--delay:80ms">
           <div class="bento-card__top">
             <span class="bento-icon bento-icon--green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="tag tag--green">Agent Sessions</span>
+            <span class="tag tag--green">Agent Tideboard</span>
           </div>
           <h3>Give every agent its own trail.</h3>
           <p>Launch Claude Code, Codex CLI, Gemini CLI, OpenCode or a custom command in an isolated worktree with a real PTY terminal.</p>
@@ -674,7 +674,7 @@
             <div class="agent-mini__head"><span class="agent-mini__avatar">A</span><div><strong>agent/contour-chart</strong><small>worktree · separate branch</small></div><span class="state-dot">RUNNING</span></div>
             <div class="agent-mini__term"><span><i>$</i> setup complete</span><span><i>›</i> agent working on src/chart.ts</span><span class="term-caret"></span></div>
           </div>
-          <a class="text-link" href="/features#agents">Explore Agent Sessions <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="/features#agents">Explore Agent Tideboard <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="bento-card glow-card reveal" style="--delay:160ms">
@@ -843,7 +843,7 @@
           </button>
           <button type="button" role="tab" id="showcase-tab-agents" aria-controls="showcase-panel-agents" aria-selected="false" tabindex="-1" data-tab="agents">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Agent Sessions
+            Agent Tideboard
           </button>
         </div>
 
@@ -906,11 +906,11 @@
 
         <div class="showcase__panel" id="showcase-panel-agents" role="tabpanel" aria-labelledby="showcase-tab-agents" data-tab-panel="agents" hidden>
           <figure class="showcase__media app-frame">
-            <div class="app-frame__bar" aria-hidden="true"><span class="window-dots"><span></span><span></span><span></span></span><span class="app-frame__title">AtlasGit — Agents panel &amp; worktree session</span><span class="app-frame__chip">PTY live</span></div>
-            <img src="/assets/img/screenshots/agents-worktrees.webp" srcset="/assets/img/screenshots/agents-worktrees-800.webp 800w, /assets/img/screenshots/agents-worktrees.webp 1432w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 560px" width="1432" height="1055" alt="AtlasGit Agents view showing a running coding-agent session card on its own worktree branch, live terminal controls, alongside the history map." decoding="async">
+            <div class="app-frame__bar" aria-hidden="true"><span class="window-dots"><span></span><span></span><span></span></span><span class="app-frame__title">AtlasGit — Agent Tideboard panel &amp; agent run</span><span class="app-frame__chip">PTY live</span></div>
+            <img src="/assets/img/screenshots/agents-worktrees.webp" srcset="/assets/img/screenshots/agents-worktrees-800.webp 800w, /assets/img/screenshots/agents-worktrees.webp 1432w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 560px" width="1432" height="1055" alt="AtlasGit Agent Tideboard view showing a running agent run card on its own worktree branch, live terminal controls, alongside the history map." decoding="async">
           </figure>
           <div class="showcase__details">
-            <p class="eyebrow eyebrow--green">04 · Agent Sessions</p>
+            <p class="eyebrow eyebrow--green">04 · Agent Tideboard</p>
             <h3>Parallel work, without collisions.</h3>
             <p>Launch a coding agent in a dedicated worktree and branch, watch its live PTY terminal, then review, push, open a PR or clean up the worktree when it is done.</p>
             <ul class="check-list">
@@ -919,7 +919,7 @@
               <li>Review, terminal, restart, stop, push &amp; PR actions</li>
               <li>Dirty worktrees are protected before removal</li>
             </ul>
-            <a class="text-link" href="/features#agents">Explore Agent Sessions <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/features#agents">Explore Agent Tideboard <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -1053,10 +1053,10 @@
         </a>
         <a class="gallery-card reveal" href="/screenshots#agents-worktrees" style="--delay:160ms">
           <span class="gallery-card__media">
-            <img src="/assets/img/screenshots/agents-worktrees.webp" srcset="/assets/img/screenshots/agents-worktrees-800.webp 800w, /assets/img/screenshots/agents-worktrees.webp 1432w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 560px" width="1432" height="1055" alt="AtlasGit Agents view with a running coding-agent session card in its own worktree beside the history map." loading="lazy" decoding="async">
+            <img src="/assets/img/screenshots/agents-worktrees.webp" srcset="/assets/img/screenshots/agents-worktrees-800.webp 800w, /assets/img/screenshots/agents-worktrees.webp 1432w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 560px" width="1432" height="1055" alt="AtlasGit Agent Tideboard view with a running agent run card in its own worktree beside the history map." loading="lazy" decoding="async">
             <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
           </span>
-          <span class="gallery-card__caption"><span><strong>Agent Sessions</strong><span>One branch, one terminal, one live status per agent.</span></span><span class="tag tag--green">Agents</span></span>
+          <span class="gallery-card__caption"><span><strong>Agent Tideboard</strong><span>One branch, one terminal, one live status per agent.</span></span><span class="tag tag--green">Tideboard</span></span>
         </a>
       </div>
     </div>
@@ -1134,7 +1134,7 @@
         </details>
         <details class="faq-item" name="home-faq">
           <summary>How does AtlasGit compare with other Git tools?</summary>
-          <div class="faq-item__body"><p>AtlasGit is an MIT-licensed, local-first workbench built on the real Git CLI. It pairs a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, optional Atlas AI on your own key, Agent Sessions and an optional self-hosted Team Server. See the <a href="/compare">comparison page</a> for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI.</p></div>
+          <div class="faq-item__body"><p>AtlasGit is an MIT-licensed, local-first workbench built on the real Git CLI. It pairs a multi-lane Lane map with Conflict Studio, interactive rebase and Revise on Top, optional Atlas AI on your own key, Agent Tideboard and an optional self-hosted Team Server. See the <a href="/compare">comparison page</a> for a plain-language look at AtlasGit, a typical hosted Git GUI and plain Git CLI.</p></div>
         </details>
       </div>
     </div>

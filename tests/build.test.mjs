@@ -367,7 +367,7 @@ test('machine-readable resources, sitemap images and structured data are complet
   assert.equal(site.ai.builtInPresets, 36)
   assert.ok(site.features.some((feature) => feature.includes('Lane map')))
   assert.ok(site.features.some((feature) => feature.includes('Conflict Studio')))
-  assert.ok(site.features.some((feature) => feature.includes('Agent Sessions')))
+  assert.ok(site.features.some((feature) => feature.includes('Agent Tideboard')))
   assert.ok(site.features.some((feature) => feature.includes('Radar')))
   assert.ok(site.features.some((feature) => feature.includes('Repo Groups')))
   assert.ok(site.features.some((feature) => feature.includes('Action Center')))
@@ -469,7 +469,7 @@ test('privacy-friendly share links, press kit and responsive media are built', a
 })
 
 test('feature naming is current and no competitor or retired origin-story wording appears anywhere', async () => {
-  for (const term of ['Atlas AI', 'Lane map', 'Conflict Studio', 'Radar', 'Repo Groups', 'Agent Sessions', 'Team Server', 'Action Center']) {
+  for (const term of ['Atlas AI', 'Lane map', 'Conflict Studio', 'Radar', 'Repo Groups', 'Agent Tideboard', 'Team Server', 'Action Center']) {
     assert.ok(htmlByPage.get('features.html').includes(term), `features page missing current feature name: ${term}`)
   }
   for (const page of ['index.html', 'screenshots.html', 'guide.html', 'faq.html', 'about.html', 'press.html']) {
