@@ -5,7 +5,7 @@
   "releaseDate": "2026-12-20",
   "releaseUrl": "https://github.com/malikrajat/AtlasGit/releases/latest",
   "githubReleasesUrl": "https://github.com/malikrajat/AtlasGit/releases/latest",
-  "notes": "Refreshed AtlasGit build: ink-green, jade and amber interface; Atlas AI naming across the app; clearer Lane map and working tree labels; Conflict Studio guide refinements; updated screenshots and social cards; honest platform notes — Windows installer packaged locally, Linux packages built by CI, macOS not currently available.",
+  "notes": "Refreshed AtlasGit build: ink-green, jade and amber interface; Atlas AI naming across the app; Agent Tideboard naming for isolated agent runs in worktrees; clearer Lane map and working tree labels; Conflict Studio guide refinements; updated screenshots and social cards; honest platform notes — Windows installer packaged locally, Linux packages built by CI, macOS not currently available.",
   "assets": [
     {
       "id": "windows",

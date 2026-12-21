@@ -122,8 +122,9 @@
 
           <h3>Performance &amp; polish</h3>
           <ul>
+            <li><strong>Agent Tideboard</strong> — the isolated-worktree agent feature now has its own name: each worktree task is an <strong>agent run</strong> started from <strong>New Agent Run</strong>, with Worktrees and Runs counters in the left panel.</li>
             <li>Lane map scrolling is batched to <code>requestAnimationFrame</code>; SVG edges and nodes are virtualized to the visible viewport.</li>
-            <li>Terminal xterm initialization, async buffer writes and resize handlers are cleaned up on unmount; agent PTY sessions survive font changes.</li>
+            <li>Terminal xterm initialization, async buffer writes and resize handlers are cleaned up on unmount; agent PTY runs survive font changes.</li>
             <li>Timers and global listeners across toasts, dialogs, command palette, preferences, Team Server SSO polling, map resizing and panels are cleaned up on unmount.</li>
           </ul>
 
