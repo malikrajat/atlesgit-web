@@ -4,7 +4,7 @@ Official marketing, download, documentation and press site for **AtlasGit** — 
 
 Tagline: **Git history, mapped clearly.**
 
-The site is a fully static, dependency-free build written with semantic HTML, modern CSS and a small amount of vanilla JavaScript. A live WebGL hero scene in jade and amber flows on ink-green, while a quieter pointer-reactive current runs behind every page. Everything stays fast, crawlable, LLM-readable and private.
+The site is a fully static, dependency-free build written with semantic HTML, modern CSS and a small amount of vanilla JavaScript. A live WebGL hero scene in jade and amber flows on ink-green, while a quieter pointer-reactive current runs behind every page. Everything stays fast, crawlable, LLM-readable and local-first.
 
 ## Highlights
 
@@ -26,7 +26,7 @@ The site is a fully static, dependency-free build written with semantic HTML, mo
 - **SEO and social ready** — trimmed per-page titles/descriptions, self-referential `hreflang` + `x-default`, `<link rel="author">`, per-page 1200×630 Open Graph cards with `og:image:type/width/height/alt`, article timestamps for Guide and Changelog, Twitter cards, JSON-LD structured data (WebSite, Organization, SoftwareApplication, FAQPage, HowTo, TechArticle, ImageGallery with 12 ImageObjects, AboutPage, ContactPage, Person, SoftwareSourceCode, BreadcrumbList on every inner page), `og:updated_time`, image-enhanced sitemap, RSS and JSON feeds, web manifest with PWA screenshots and shortcuts, `robots.txt` and `latest.json`.
 - **Share and press reach** — privacy-friendly, script-free share bars (X, LinkedIn, Reddit, Hacker News, email, copy link) on Home, Features, Screenshots, Download, Guide, Compare and Press, plus a full press kit with copy-ready boilerplate, downloadable brand assets, real screenshots, fact sheet, developer bio and media contact.
 - **Performance and media** — self-hosted variable fonts with `font-display: swap` and preload, WebP screenshots with 800w responsive variants, explicit `width`/`height`, lazy loading below the fold, eager + `fetchpriority="high"` first gallery image, and immutable long-lived caching for `/assets/*`.
-- **Local-first and privacy-respecting** — no analytics, no first-party cookies, self-hosted fonts and images. Only two `localStorage` preferences exist (motion choice and announcement dismissal), and the contact page loads Web3Forms + hCaptcha for spam protection. The Privacy page, FAQ and home page explain local-first data, offline-ready core workflows, zero AtlasGit telemetry, encrypted keys, the absence of any AtlasGit cloud or proxy, and the configurable update check.
+- **Local-first and transparent about third parties** — the desktop app ships no analytics SDK and the site sets no first-party cookies; fonts and images are self-hosted. Every page loads Google Tag Manager (`GTM-TBN8CTP6`) for site measurement (with CSP allowances and disclosures in the privacy and cookies pages). Only two `localStorage` preferences exist (motion choice and announcement dismissal), and the contact page loads Web3Forms + hCaptcha for spam protection. The Privacy page, FAQ and home page explain local-first data, offline-ready core workflows, zero AtlasGit telemetry, encrypted keys, the absence of any AtlasGit cloud or proxy, and the configurable update check.
 - **Deploy anywhere** — static output in `dist/` with CNAME, `_headers`, `_redirects`, `vercel.json`, `netlify.toml` and a GitHub Pages workflow.
 
 ## Quick start
@@ -198,7 +198,7 @@ The repository includes `netlify.toml`, `vercel.json`, `src/static/_headers` and
 
 ## Privacy
 
-This site sets no cookies, loads no analytics or third-party embeds, and self-hosts fonts and images. It stores two `localStorage` preferences (motion choice and announcement dismissal). The contact page loads the Web3Forms client script and hCaptcha widget for spam protection; submissions are relayed by Web3Forms to the developer’s inbox and are disclosed on the contact, privacy and cookies pages.
+The site’s own code sets no cookies and self-hosts fonts and images. It stores two `localStorage` preferences (motion choice and announcement dismissal). Every page loads Google Tag Manager (`GTM-TBN8CTP6`) for site measurement, which may set third-party cookies or identifiers and process usage data under Google’s privacy policy; the contact page also loads the Web3Forms client script and hCaptcha widget for spam protection, with submissions relayed by Web3Forms to the developer’s inbox. These services are disclosed on the contact, privacy and cookies pages and listed in `THIRD_PARTY_NOTICES.md`.
 
 ## Credits and licenses
 

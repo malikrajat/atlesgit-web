@@ -8,6 +8,7 @@
   "shortDescription": "Open-source, local-first visual Git desktop workbench. Git history, mapped clearly — zero AtlasGit telemetry, no account.",
   "themeColor": "#07100e",
   "googleSiteVerification": "lTgQD1uJlZUR7Iqd2vCEJ54on_Gtxdhb-zX2o-NGDJQ",
+  "googleTagManagerId": "GTM-TBN8CTP6",
   "contactEmail": "contact@rajatmalik.dev",
   "githubUrl": "https://github.com/malikrajat/atlasgit",
   "githubReleasesUrl": "https://github.com/malikrajat/atlasgit/releases/latest",
@@ -19,8 +20,5 @@
   "ogImage": "/assets/img/brand/og-image.jpg",
   "ogImageWidth": 1200,
   "ogImageHeight": 630,
-  "contentUpdated": "2026-12-20",
-  "analytics": {
-    "enabled": false
-  }
+  "contentUpdated": "2026-12-25"
 }

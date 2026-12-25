@@ -175,15 +175,17 @@ test('active navigation is rendered for primary and mobile navigation', () => {
   assert.ok(!home.includes('{{ATTR_'))
 })
 
-test('site stays privacy-respecting with third-party code limited to the contact captcha', async () => {
+test('site loads Google Tag Manager with CSP allowances and limits other third-party code to the contact captcha', async () => {
+  const gtmUrl = 'https://www.googletagmanager.com/gtm.js?id=GTM-TBN8CTP6'
   const allowedContactScript = 'https://web3forms.com/client/script.js'
   for (const page of pages) {
     const html = htmlByPage.get(page)
     const externalScripts = [...html.matchAll(/<script[^>]+src="(https?:\/\/[^"]+)"/gi)].map((match) => match[1])
-    if (page === 'contact.html') assert.deepEqual(externalScripts, [allowedContactScript], 'contact page should only load the Web3Forms hCaptcha client script')
-    else assert.deepEqual(externalScripts, [], `${page} loads a third-party script`)
+    const expected = page === 'contact.html' ? [gtmUrl, allowedContactScript] : [gtmUrl]
+    assert.deepEqual(externalScripts, expected, `${page} should load only the expected external scripts`)
+    assert.match(html, /window\.dataLayer = window\.dataLayer \|\| \[\];/, `${page} should initialize the Google Tag Manager data layer`)
     assert.doesNotMatch(html, /<iframe\b/i, `${page} embeds a static iframe`)
-    assert.doesNotMatch(html, /googletagmanager|google-analytics|adsbygoogle|facebook\.net/i, `${page} contains tracking markup`)
+    assert.doesNotMatch(html, /adsbygoogle|facebook\.net/i, `${page} contains unexpected tracking markup`)
   }
   const contact = htmlByPage.get('contact.html')
   assert.match(contact, /<div class="h-captcha" data-captcha="true" data-theme="dark"><\/div>/)
@@ -195,9 +197,11 @@ test('site stays privacy-respecting with third-party code limited to the contact
     /script-src [^;]*https:\/\/web3forms\.com/,
     /script-src [^;]*https:\/\/\*\.hcaptcha\.com/,
     /script-src [^;]*https:\/\/hcaptcha\.com/,
+    /script-src [^;]*https:\/\/\*\.googletagmanager\.com/,
     /frame-src 'self' https:\/\/hcaptcha\.com https:\/\/\*\.hcaptcha\.com/,
     /connect-src [^;]*https:\/\/api\.web3forms\.com/,
     /connect-src [^;]*https:\/\/\*\.hcaptcha\.com/,
+    /connect-src [^;]*https:\/\/\*\.googletagmanager\.com/,
     /form-action 'self' mailto: https:\/\/api\.web3forms\.com/,
   ]) {
     assert.match(headers, directive)
@@ -206,8 +210,10 @@ test('site stays privacy-respecting with third-party code limited to the contact
   const csp = vercel.headers[0].headers.find((header) => header.key === 'Content-Security-Policy')?.value || ''
   for (const directive of [
     /script-src [^;]*https:\/\/web3forms\.com/,
+    /script-src [^;]*https:\/\/\*\.googletagmanager\.com/,
     /frame-src 'self' https:\/\/hcaptcha\.com https:\/\/\*\.hcaptcha\.com/,
     /connect-src [^;]*https:\/\/api\.web3forms\.com/,
+    /connect-src [^;]*https:\/\/\*\.googletagmanager\.com/,
     /form-action 'self' mailto: https:\/\/api\.web3forms\.com/,
   ]) {
     assert.match(csp, directive)
@@ -303,7 +309,7 @@ test('local-first promises, truthful network disclosure and platform honesty are
   }
 
   const privacy = htmlByPage.get('privacy.html')
-  for (const phrase of ['Local-first by default', 'Your repositories stay local by default.', 'class="promise-grid reveal"', 'No AtlasGit telemetry.', 'update checks contact GitHub Releases', 'background fetch', 'Web3Forms', 'hCaptcha']) {
+  for (const phrase of ['Local-first by default', 'Your repositories stay local by default.', 'class="promise-grid reveal"', 'No AtlasGit telemetry.', 'update checks contact GitHub Releases', 'background fetch', 'Web3Forms', 'hCaptcha', 'Google Tag Manager']) {
     assert.ok(privacy.toLowerCase().includes(phrase.toLowerCase()), `privacy page missing content: ${phrase}`)
   }
   for (const page of ['privacy.html', 'faq.html', 'compare.html', 'press.html', 'guide.html']) {
@@ -395,6 +401,8 @@ test('machine-readable resources, sitemap images and structured data are complet
   assert.equal(site.pages.length, pages.length - 1)
   assert.equal(site.privacy.telemetryEvents, 0)
   assert.equal(site.privacy.accountRequired, false)
+  assert.equal(site.privacy.thirdPartyScriptsOnSite, true)
+  assert.ok(site.privacy.thirdPartyServicesOnSite.some((entry) => entry.includes('Google Tag Manager')))
   assert.equal(site.ai.brand, 'Atlas AI')
   assert.equal(site.ai.builtInPresets, 36)
   assert.ok(site.features.some((feature) => feature.includes('Lane map')))
@@ -558,7 +566,7 @@ test('font licenses, third-party notices and copy-accuracy details ship with the
   assert.match(terms, /href="\/assets\/fonts\/OFL-Inter\.txt"/)
   assert.match(terms, /href="\/assets\/fonts\/OFL-SpaceGrotesk\.txt"/)
   const siteNotice = await readFile(path.join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8')
-  for (const needle of ['Inter', 'Space Grotesk', 'SIL Open Font License', 'THIRD_PARTY_NOTICES', 'Web3Forms', 'hCaptcha']) {
+  for (const needle of ['Inter', 'Space Grotesk', 'SIL Open Font License', 'THIRD_PARTY_NOTICES', 'Web3Forms', 'hCaptcha', 'Google Tag Manager']) {
     assert.ok(siteNotice.includes(needle), `site THIRD_PARTY_NOTICES.md missing ${needle}`)
   }
   const contact = htmlByPage.get('contact.html')

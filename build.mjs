@@ -189,7 +189,7 @@ function shareBarMarkup(meta) {
         <div class="share-panel__copy">
           <p class="eyebrow eyebrow--green">Pass the map along</p>
           <h2 id="${escapeAttr(shareId)}">Good tools travel by word of mouth.</h2>
-          <p>No ads, no tracking pixels and no marketing budget — just share AtlasGit with someone who charts Git history all day.</p>
+          <p>No ads and no marketing budget — just share AtlasGit with someone who charts Git history all day.</p>
         </div>
         <div class="share-actions" role="group" aria-label="Share AtlasGit">
           <a class="share-btn" href="https://twitter.com/intent/tweet?url=${url}&amp;text=${text}" target="_blank" rel="noopener noreferrer">
@@ -311,6 +311,16 @@ function buildHead(meta) {
   const verificationMeta = config.googleSiteVerification
     ? `<meta name="google-site-verification" content="${escapeAttr(config.googleSiteVerification)}">\n`
     : ''
+  const tagManagerId = config.googleTagManagerId
+  const tagManagerSnippet = tagManagerId
+    ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${escapeAttr(tagManagerId)}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+`
+    : ''
   const articleMeta =
     ogType === 'article'
       ? `<meta property="article:published_time" content="${escapeAttr(release.publishedAt)}">\n<meta property="article:modified_time" content="${escapeAttr(updatedIso)}">\n<meta property="article:author" content="${escapeAttr(config.portfolioUrl)}">\n`
@@ -318,7 +328,7 @@ function buildHead(meta) {
 
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
+${tagManagerSnippet}<title>${title}</title>
 <meta name="description" content="${descriptionAttr}">
 ${keywords}<link rel="canonical" href="${canonical}">
 ${hreflangLinks}${markdownLink}<meta name="robots" content="${robots}">
@@ -667,8 +677,10 @@ const siteFacts = {
     telemetryEvents: 0,
     accountRequired: false,
     vendorCloud: false,
-    thirdPartyScriptsOnSite: false,
+    thirdPartyScriptsOnSite: true,
+    thirdPartyServicesOnSite: ['Google Tag Manager (GTM-TBN8CTP6) on every page', 'Web3Forms and hCaptcha on the contact page'],
     cookiesOnSite: false,
+    thirdPartyCookiesPossible: true,
     credentialStorage: 'Windows DPAPI on Windows; local development fallback on Linux CI builds',
     updateChecks: 'GitHub Releases; enabled by default, configurable in Preferences',
     backgroundFetch: 'off by default',

@@ -60,14 +60,14 @@
       </nav>
       <p class="eyebrow eyebrow--green">Privacy policy</p>
       <h1 id="page-title">Local-first by default. <span class="gradient-text">Your data stays yours.</span></h1>
-      <p class="lead"><strong>Your repositories stay local by default.</strong> The AtlasGit desktop app is local-first, works offline for core Git workflows, sends zero AtlasGit telemetry and requires no account. This website does not track you either. Network access is used for features you configure, plus configurable update checks against GitHub Releases and optional background fetch. Here is exactly how data is handled, in plain language.</p>
+      <p class="lead"><strong>Your repositories stay local by default.</strong> The AtlasGit desktop app is local-first, works offline for core Git workflows, sends zero AtlasGit telemetry and requires no account. This website uses Google Tag Manager for site measurement, and loads Web3Forms and hCaptcha only on the contact page. Network access is used for features you configure, plus configurable update checks against GitHub Releases and optional background fetch. Here is exactly how data is handled, in plain language.</p>
       <div class="page-hero__meta">
         <span class="chip">Local-first</span>
         <span class="chip">Works offline</span>
         <span class="chip">0 AtlasGit telemetry</span>
         <span class="chip">No account</span>
         <span class="chip">No vendor cloud</span>
-        <span class="chip">Updated: 20 December 2026</span>
+        <span class="chip">Updated: 25 December 2026</span>
       </div>
     </div>
   </section>
@@ -83,7 +83,7 @@
         <article class="promise-card">
           <span class="promise-card__num">0</span>
           <strong>Telemetry &amp; tracking</strong>
-          <span>No analytics SDK, crash reporter, ads or usage pings — in the desktop app or in this website’s own code. No first-party cookies or tracking.</span>
+          <span>No analytics SDK, crash reporter, ads or usage pings in the desktop app. This website sets no first-party cookies; Google Tag Manager is loaded for site measurement and disclosed below.</span>
         </article>
         <article class="promise-card">
           <span class="promise-card__num">Offline</span>
@@ -112,10 +112,10 @@
 
         <h2>3. This website</h2>
         <ul>
-          <li><strong>No analytics or advertising scripts.</strong> The site loads no third-party analytics, advertising, tracking pixels, social widgets or session replay tools. The only third-party runtime script is on the <a href="/contact">contact page</a>, where Web3Forms loads hCaptcha.</li>
-          <li><strong>No first-party cookies.</strong> The site’s own code does not set cookies. It stores two small preference values in your browser’s <code>localStorage</code>: your motion choice (<code>atlasgit-motion</code>) and whether you dismissed the release announcement (<code>atlasgit-announcement-dismissed</code>). These stay on your device and are never sent to us. On the contact page, hCaptcha may set its own third-party cookies or local storage for bot protection. See the <a href="/cookies">Cookies &amp; storage page</a>.</li>
+          <li><strong>Google Tag Manager.</strong> Every page loads Google Tag Manager (container <code>GTM-TBN8CTP6</code>), a tag-management service provided by Google. Google and any measurement tags configured in that container may receive data such as pages visited, interactions, referrer, IP address, approximate location, device and browser details, and may set or read cookies and similar identifiers. That processing is governed by Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. The site’s own code does not send analytics data or set first-party cookies. No advertising networks, session replay tools or social widgets are loaded by the site.</li>
+          <li><strong>No first-party cookies.</strong> The site’s own code does not set cookies. It stores two small preference values in your browser’s <code>localStorage</code>: your motion choice (<code>atlasgit-motion</code>) and whether you dismissed the release announcement (<code>atlasgit-announcement-dismissed</code>). These stay on your device and are never sent to us. Google Tag Manager and any tags it loads may set their own third-party cookies or identifiers, and on the contact page hCaptcha may set its own third-party cookies or local storage for bot protection. See the <a href="/cookies">Cookies &amp; storage page</a>.</li>
           <li><strong>Hosting logs.</strong> The site is served as static files by a hosting provider. Like almost any web server, the provider may process standard request data such as IP address, user agent, requested URL and timestamp in its own logs for security and operations. We do not combine that data with anything else or use it to identify visitors.</li>
-          <li><strong>Fonts and assets.</strong> Fonts and images are served from this domain. No remote font or CDN requests are made by the site.</li>
+          <li><strong>Fonts and assets.</strong> Fonts and images are served from this domain. The site does not request remote fonts or image CDNs; its remote scripts are Google Tag Manager on every page and Web3Forms/hCaptcha on the contact page.</li>
           <li><strong>Contact form.</strong> The contact form loads Web3Forms’ client script and hCaptcha (provided by Intuition Machines, Inc.) on the <a href="/contact">contact page</a> to render a bot check. When you choose <strong>Send message</strong>, the name, email address, optional phone number, subject, message and hCaptcha response token are sent to <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">Web3Forms</a>, a third-party form relay, which emails the submission to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. hCaptcha analyzes browser and interaction data such as IP address and mouse movements to distinguish people from bots and is governed by hCaptcha’s <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer">terms</a>. Data is sent only when you choose <strong>Send message</strong>. This site does not store the submission; Web3Forms handles it under its own privacy policy. The <strong>Copy message</strong> button works locally in your browser, and you can always email directly instead.</li>
         </ul>
 
@@ -131,10 +131,10 @@
         </ul>
 
         <h2>5. Third-party services and links</h2>
-        <p>The AtlasGit application bundles open-source libraries under their own licenses; the repository’s <code>THIRD_PARTY_NOTICES.md</code> lists dependencies, and the self-hosted fonts on this site are distributed under the SIL Open Font License 1.1 (see the <a href="/terms#third-party">third-party notices</a>). Git hosting providers, issue trackers, AI providers, GitHub Releases and linked websites are operated by third parties and governed by their own terms and privacy policies. This site links to them but does not embed tracking content from them. Contact-form submissions are relayed by Web3Forms, and the contact page’s captcha is provided by hCaptcha, as described in section 3.</p>
+        <p>The AtlasGit application bundles open-source libraries under their own licenses; the repository’s <code>THIRD_PARTY_NOTICES.md</code> lists dependencies, and the self-hosted fonts on this site are distributed under the SIL Open Font License 1.1 (see the <a href="/terms#third-party">third-party notices</a>). Git hosting providers, issue trackers, AI providers, GitHub Releases and linked websites are operated by third parties and governed by their own terms and privacy policies. This site links to them and does not embed their content, apart from Google Tag Manager as described in section 3. Contact-form submissions are relayed by Web3Forms, and the contact page’s captcha is provided by hCaptcha.</p>
 
         <h2>6. Children’s privacy</h2>
-        <p>AtlasGit is a developer tool not directed at children under 13. We do not knowingly collect personal information from anyone through the website or the app.</p>
+        <p>AtlasGit is a developer tool not directed at children under 13. We do not knowingly collect personal information from children through the contact form or the app; site measurement through Google Tag Manager is described in section 3.</p>
 
         <h2>7. Security</h2>
         <p>We work to keep the project and its releases trustworthy: on Windows, secrets are encrypted with DPAPI, Git commands are spawned without a shell, and update downloads can be verified against SHA-256 checksums. No software is perfectly secure. Please report suspected vulnerabilities privately to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> before disclosing them publicly.</p>

@@ -1,12 +1,12 @@
 <!--
 {
   "title": "Cookies & Browser Storage — AtlasGit",
-  "description": "AtlasGit uses no first-party cookies or tracking. See the two local preferences the site stores, plus how the contact page's Web3Forms and hCaptcha services handle data.",
+  "description": "How AtlasGit's website handles cookies and storage: no first-party cookies, Google Tag Manager measurement, two local preferences, and the contact page's Web3Forms and hCaptcha services.",
   "nav": "cookies",
   "order": 21,
   "changefreq": "yearly",
   "priority": 0.25,
-  "keywords": "AtlasGit cookies, AtlasGit local storage, no tracking cookies, no telemetry, local-first, privacy preferences",
+  "keywords": "AtlasGit cookies, AtlasGit local storage, cookie policy, Google Tag Manager, no first-party cookies, local-first, privacy preferences",
   "schema": [
     {
       "@context": "https://schema.org",
@@ -59,12 +59,12 @@
       </nav>
       <p class="eyebrow eyebrow--green">Trust · Local-first</p>
       <h1 id="page-title">Cookies &amp; browser storage</h1>
-      <p class="lead"><strong>No first-party cookies. No tracking.</strong> The site’s own pages are self-hosted; the only third-party script is the Web3Forms hCaptcha check on the contact page. Otherwise, two small on-device preferences remember whether you paused motion or closed the announcement, keeping with AtlasGit’s local-first approach.</p>
+      <p class="lead"><strong>No first-party cookies.</strong> The site’s own code stores only two small on-device preferences — your motion choice and announcement dismissal. Every page loads Google Tag Manager for site measurement, and the contact page adds Web3Forms and hCaptcha for spam protection.</p>
       <div class="page-hero__meta">
         <span class="chip">0 first-party cookies</span>
-        <span class="chip">0 trackers</span>
-        <span class="chip">0 telemetry</span>
-        <span class="chip">Updated: 20 December 2026</span>
+        <span class="chip">Google Tag Manager</span>
+        <span class="chip">0 AtlasGit telemetry</span>
+        <span class="chip">Updated: 25 December 2026</span>
       </div>
     </div>
   </section>
@@ -73,7 +73,8 @@
     <div class="container legal-page">
       <article class="prose">
         <h2>Cookies</h2>
-        <p>This website’s own code does not set or read any HTTP cookies. There are no first-party analytics, advertising or cross-site tracking cookies. The <a href="/contact">contact page</a> loads Web3Forms and hCaptcha to protect the message form; hCaptcha (Intuition Machines, Inc.) may set its own third-party cookies or browser storage and processes interaction data under its <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer">terms</a>.</p>
+        <p>This website’s own code does not set or read any HTTP cookies, and there are no first-party analytics, advertising or cross-site tracking cookies from the site itself. Every page loads Google Tag Manager (container <code>GTM-TBN8CTP6</code>); Google and any measurement tags configured in that container may set third-party cookies or similar identifiers and process usage data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
+        <p>The <a href="/contact">contact page</a> loads Web3Forms and hCaptcha to protect the message form; hCaptcha (Intuition Machines, Inc.) may set its own third-party cookies or browser storage and processes interaction data under its <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer">terms</a>.</p>
 
         <h2>Local storage used by this website</h2>
         <div class="table-wrap">
@@ -85,16 +86,15 @@
             </tbody>
           </table>
         </div>
-        <p>These values are stored only in your browser and are never transmitted to this site or any third party. If your browser blocks local storage, the site still works; preferences simply reset on each visit.</p>
+        <p>These two values are stored only in your browser and are never transmitted to this site or any third party. If your browser blocks local storage, the site still works; preferences simply reset on each visit.</p>
         <p>On the contact page, the hCaptcha service loaded by Web3Forms may also store its own third-party cookies or browser-storage values under its own keys or domain. Those are controlled by hCaptcha and are not read by this site’s code.</p>
 
-        <h2>What this website does not load</h2>
+        <h2>Third-party scripts and services</h2>
         <ul>
-          <li>No Google Analytics, AdSense or other analytics or advertising scripts.</li>
-          <li>No embedded YouTube, social feeds, maps or comment systems.</li>
-          <li>No external font or CDN requests — fonts and images are self-hosted.</li>
+          <li><strong>Google Tag Manager</strong> (Google LLC) — loaded on every page for site measurement; may set cookies or similar identifiers and receive usage and device data as described above.</li>
+          <li><strong>Web3Forms and hCaptcha</strong> — loaded only on the contact page for the message form and spam protection.</li>
         </ul>
-        <p>The only third-party runtime script is the Web3Forms client and hCaptcha check on the contact page. Every other page runs only self-hosted assets.</p>
+        <p>No embedded YouTube, social feeds, maps or comment systems are loaded. Fonts and images are served from this domain, with no remote font or image CDN requests.</p>
 
         <h2>AtlasGit desktop app</h2>
         <p>The desktop application does not use a browser for web browsing or cookies. It stores profiles, preferences, repository metadata, layout, AI usage and logs locally in SQLite and log files, and on Windows stores secrets encrypted with DPAPI. See the <a href="/privacy">Privacy policy</a> for the full description of local data and network requests.</p>

@@ -17,7 +17,7 @@ The static site build uses Node.js built-in modules only; no third-party npm pac
 
 ## Runtime third-party services (not bundled)
 
-The contact page loads the Web3Forms client script and hCaptcha widget for spam protection, as disclosed in `/privacy` and `/cookies`. No analytics, advertising, tracking pixels or third-party embeds are included.
+Every page loads Google Tag Manager (Google LLC, container `GTM-TBN8CTP6`) for site measurement; Google and tags configured in that container may set cookies and process usage data as disclosed in `/privacy` and `/cookies`. The contact page also loads the Web3Forms client script and hCaptcha widget for spam protection, as disclosed in `/privacy` and `/cookies`.
 
 ## Desktop application
 
