@@ -308,6 +308,9 @@ function buildHead(meta) {
   const hreflangLinks = is404
     ? ''
     : `<link rel="alternate" hreflang="en" href="${canonical}">\n<link rel="alternate" hreflang="x-default" href="${canonical}">\n`
+  const verificationMeta = config.googleSiteVerification
+    ? `<meta name="google-site-verification" content="${escapeAttr(config.googleSiteVerification)}">\n`
+    : ''
   const articleMeta =
     ogType === 'article'
       ? `<meta property="article:published_time" content="${escapeAttr(release.publishedAt)}">\n<meta property="article:modified_time" content="${escapeAttr(updatedIso)}">\n<meta property="article:author" content="${escapeAttr(config.portfolioUrl)}">\n`
@@ -324,7 +327,7 @@ ${hreflangLinks}${markdownLink}<meta name="robots" content="${robots}">
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="${escapeAttr(config.siteName)}">
 <meta name="apple-mobile-web-app-title" content="${escapeAttr(config.siteName)}">
-<meta property="og:site_name" content="${escapeAttr(config.siteName)}">
+${verificationMeta}<meta property="og:site_name" content="${escapeAttr(config.siteName)}">
 <meta property="og:type" content="${escapeAttr(ogType)}">
 <meta property="og:title" content="${titleAttr}">
 <meta property="og:description" content="${descriptionAttr}">

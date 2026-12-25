@@ -7,6 +7,7 @@
   "description": "AtlasGit is a free, open-source, local-first visual Git desktop workbench for Windows and Linux. Core Git runs locally and works offline, with no AtlasGit account and zero AtlasGit telemetry. Repositories, commits, diffs, keys, settings and logs stay on your machine by default. Network access is used for the features you configure, such as remotes, integrations, AI providers or an optional self-hosted team server, plus configurable update checks against GitHub Releases and optional background fetch (off by default).",
   "shortDescription": "Open-source, local-first visual Git desktop workbench. Git history, mapped clearly — zero AtlasGit telemetry, no account.",
   "themeColor": "#07100e",
+  "googleSiteVerification": "lTgQD1uJlZUR7Iqd2vCEJ54on_Gtxdhb-zX2o-NGDJQ",
   "contactEmail": "contact@rajatmalik.dev",
   "githubUrl": "https://github.com/malikrajat/atlasgit",
   "githubReleasesUrl": "https://github.com/malikrajat/atlasgit/releases/latest",
