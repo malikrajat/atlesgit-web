@@ -1,11 +1,7 @@
 {
-  "$comment": "Single source of truth for release date, installers, sizes and checksums. Update this file when publishing a release, then run `npm run build`.",
-  "repository": "malikrajat/AtlasGit",
-  "publishedAt": "2026-12-20T17:45:00Z",
-  "releaseDate": "2026-12-20",
-  "releaseUrl": "https://github.com/malikrajat/AtlasGit/releases/latest",
-  "githubReleasesUrl": "https://github.com/malikrajat/AtlasGit/releases/latest",
-  "notes": "Refreshed AtlasGit build: ink-green, jade and amber interface; Atlas AI naming across the app; Agent Tideboard naming for isolated agent runs in worktrees; clearer Lane map and working tree labels; Conflict Studio guide refinements; updated screenshots and social cards; honest platform notes — Windows installer packaged locally, Linux packages built by CI, macOS not currently available.",
+  "$comment": "Release discovery config only. During every build, scripts/release.mjs queries the latest published GitHub release for `repository`, matches each asset by its filename pattern, and fills in live URLs, sizes, byte counts, SHA-256 digests and dates automatically. Do not hardcode release URLs, versions, sizes or checksums here.",
+  "repository": "malikrajat/atlasgit",
+  "notes": "Latest AtlasGit release for Windows and Linux with refreshed installers and CI-built packages.",
   "assets": [
     {
       "id": "windows",
@@ -15,10 +11,7 @@
       "format": "NSIS installer",
       "badge": "Windows",
       "label": ".exe",
-      "url": "https://github.com/malikrajat/AtlasGit/releases/download/v1.15.0/atlasgit_1.15.0_x64-setup.exe",
-      "size": "5.27 MB",
-      "bytes": 5524360,
-      "sha256": "E4512D31D10E4B819E2C125B0C31F3CB2F916CC0A4D850010928B5AA5B74C6C6",
+      "pattern": "atlasgit_*_x64-setup.exe",
       "recommended": true,
       "status": "Packaged locally — refreshed Windows build"
     },
@@ -30,10 +23,7 @@
       "format": "AppImage",
       "badge": "Linux",
       "label": ".AppImage",
-      "url": "https://github.com/malikrajat/AtlasGit/releases/download/v1.15.0/atlasgit_1.15.0_amd64.AppImage",
-      "size": "",
-      "bytes": 0,
-      "sha256": "",
+      "pattern": "atlasgit_*_amd64.AppImage",
       "recommended": false,
       "status": "Built by CI on release tags"
     },
@@ -45,10 +35,7 @@
       "format": "DEB package",
       "badge": "Debian",
       "label": ".deb",
-      "url": "https://github.com/malikrajat/AtlasGit/releases/download/v1.15.0/atlasgit_1.15.0_amd64.deb",
-      "size": "",
-      "bytes": 0,
-      "sha256": "",
+      "pattern": "atlasgit_*_amd64.deb",
       "recommended": false,
       "status": "Built by CI on release tags"
     },
@@ -60,20 +47,9 @@
       "format": "RPM package",
       "badge": "Fedora",
       "label": ".rpm",
-      "url": "https://github.com/malikrajat/AtlasGit/releases/download/v1.15.0/atlasgit-1.15.0-1.x86_64.rpm",
-      "size": "",
-      "bytes": 0,
-      "sha256": "",
+      "pattern": "atlasgit-*-1.x86_64.rpm",
       "recommended": false,
       "status": "Built by CI on release tags"
     }
-  ],
-  "installer": {
-    "platform": "Windows 10/11",
-    "size": "5.27 MB",
-    "bytes": 5524360,
-    "license": "MIT",
-    "sha256": "E4512D31D10E4B819E2C125B0C31F3CB2F916CC0A4D850010928B5AA5B74C6C6",
-    "directAssetUrl": "https://github.com/malikrajat/AtlasGit/releases/download/v1.15.0/atlasgit_1.15.0_x64-setup.exe"
-  }
+  ]
 }

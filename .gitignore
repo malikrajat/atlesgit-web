@@ -7,6 +7,9 @@ dist-ssr/
 build/
 out/
 
+# Local build cache for the latest resolved GitHub release
+.cache/
+
 # Local QA screenshots and reports
 .qa/
 coverage/

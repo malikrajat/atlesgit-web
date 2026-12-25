@@ -53,7 +53,6 @@ if (!executablePath) {
 }
 
 const config = JSON.parse(await readFile(path.join(ROOT, 'site.config.json'), 'utf8'))
-const release = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
 const siteOrigin = config.siteUrl.replace(/\/$/, '')
 const siteHost = new URL(config.siteUrl).hostname
 

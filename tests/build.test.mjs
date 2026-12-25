@@ -9,9 +9,10 @@ import { BANNED_DIST_PATTERNS, BANNED_REPO_PATTERNS, scanText } from '../scripts
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
 const config = JSON.parse(await readFile(path.join(ROOT, 'site.config.json'), 'utf8'))
-const release = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
+const releaseConfig = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
 const RETIRED_LANE_SLUG = ['graph', 'workspace'].join('-')
 const RETIRED_TREE_SLUG = ['workspace', 'wip'].join('-')
+let release = null
 let pages = []
 let htmlByPage = new Map()
 
@@ -19,6 +20,17 @@ before(async () => {
   execFileSync(process.execPath, ['build.mjs'], { cwd: ROOT, stdio: 'pipe' })
   pages = (await readdir(DIST)).filter((file) => file.endsWith('.html')).sort()
   for (const page of pages) htmlByPage.set(page, await readFile(path.join(DIST, page), 'utf8'))
+  const site = JSON.parse(await readFile(path.join(DIST, 'site.json'), 'utf8'))
+  const windows = site.downloads.find((asset) => asset.id === 'windows') || site.downloads[0]
+  release = {
+    assets: site.downloads,
+    installer: {
+      directAssetUrl: windows.url,
+      sha256: windows.sha256,
+      size: windows.size,
+      license: config.license,
+    },
+  }
 })
 
 async function walkTextFiles(dir, base = '') {
@@ -103,7 +115,8 @@ test('release metadata covers Windows and Linux honestly, without macOS assets',
   const sha = release.installer.sha256
   assert.match(sha, /^[0-9A-F]{64}$/)
   assert.ok(download.includes(sha))
-  assert.equal(release.assets.length, 4)
+  assert.equal(releaseConfig.assets.length, 4)
+  assert.equal(release.assets.length, releaseConfig.assets.length)
   assert.ok(!release.assets.some((asset) => /mac/i.test(`${asset.id} ${asset.platform} ${asset.format} ${asset.url}`)), 'no macOS download asset may be advertised')
   assert.ok(release.assets.some((asset) => asset.id === 'windows' && asset.recommended))
   for (const asset of release.assets) assert.ok(download.includes(asset.url), `download page should link ${asset.id}`)
@@ -113,6 +126,25 @@ test('release metadata covers Windows and Linux honestly, without macOS assets',
   assert.equal(latest.downloads.windows, release.assets[0].url)
   assert.ok(!('macos' in latest.downloads))
   assert.equal(Object.keys(latest.downloads).length, 4)
+
+  // Release discovery must stay automatic: release.json holds only patterns and metadata.
+  const releaseConfigText = await readFile(path.join(ROOT, 'release.json'), 'utf8')
+  assert.doesNotMatch(releaseConfigText, /releases\/download|releases\/tag/i, 'release.json must not hardcode release URLs')
+  assert.doesNotMatch(releaseConfigText, /\b\d+\.\d+\.\d+\b/, 'release.json must not hardcode a release version')
+  assert.doesNotMatch(releaseConfigText, /\b[0-9a-f]{64}\b/i, 'release.json must not hardcode checksums')
+  for (const asset of releaseConfig.assets) assert.ok(asset.pattern, `release.json asset ${asset.id} needs a filename pattern`)
+  const repoPrefix = `https://github.com/${releaseConfig.repository}/releases/download/`
+  const tags = new Set()
+  for (const asset of release.assets) {
+    assert.ok(asset.url.startsWith(repoPrefix), `${asset.id} should point at the latest GitHub release for ${releaseConfig.repository}`)
+    assert.match(asset.sha256, /^[0-9A-F]{64}$/, `${asset.id} should carry the release SHA-256 digest`)
+    assert.ok(asset.size, `${asset.id} should carry the release asset size`)
+    const match = asset.url.match(/\/releases\/download\/([^/]+)\/([^/]+)$/)
+    assert.ok(match, `${asset.id} should link an actual release asset`)
+    tags.add(match[1])
+    assert.ok(asset.id !== 'linux-appimage' || /\.AppImage$/.test(match[2]))
+  }
+  assert.equal(tags.size, 1, 'every platform download must come from the same latest release tag')
 })
 
 test('the site makes no versioning mention', async () => {
@@ -359,7 +391,7 @@ test('machine-readable resources, sitemap images and structured data are complet
   const site = JSON.parse(await readFile(path.join(DIST, 'site.json'), 'utf8'))
   assert.equal(site.name, config.siteName)
   assert.equal(site.url, `${config.siteUrl.replace(/\/$/, '')}/`)
-  assert.equal(site.downloads.length, release.assets.length)
+  assert.equal(site.downloads.length, releaseConfig.assets.length)
   assert.equal(site.pages.length, pages.length - 1)
   assert.equal(site.privacy.telemetryEvents, 0)
   assert.equal(site.privacy.accountRequired, false)

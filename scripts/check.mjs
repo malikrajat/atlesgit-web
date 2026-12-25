@@ -15,7 +15,7 @@ import { BANNED_DIST_PATTERNS, scanText } from './guard.mjs'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
 const config = JSON.parse(await readFile(path.join(ROOT, 'site.config.json'), 'utf8'))
-const release = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
+const releaseConfig = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
 const siteOrigin = config.siteUrl.replace(/\/$/, '')
 const errors = []
 const warnings = []
@@ -298,7 +298,7 @@ for (const relFile of htmlFiles) {
 }
 
 // Platform honesty: release.json must not advertise a macOS asset.
-if (release.assets.some((asset) => /mac/i.test(`${asset.id} ${asset.platform} ${asset.format} ${asset.url}`))) {
+if (releaseConfig.assets.some((asset) => /mac/i.test(`${asset.id} ${asset.platform} ${asset.format}`))) {
   errors.push('release.json: macOS must not be advertised as a downloadable asset')
 }
 const macClaimPatterns = [
@@ -369,7 +369,20 @@ try {
 if (site) {
   if (site.name !== config.siteName) errors.push('site.json name mismatch')
   if (!site.description || !site.license?.name) errors.push('site.json is missing core facts')
-  if (!Array.isArray(site.downloads) || site.downloads.length !== release.assets.length) errors.push('site.json downloads do not match release.json')
+  if (!Array.isArray(site.downloads) || site.downloads.length !== releaseConfig.assets.length) errors.push('site.json downloads do not match release.json')
+  if (Array.isArray(site.downloads)) {
+    const expectedRepo = releaseConfig.repository
+    const tags = new Set()
+    for (const download of site.downloads) {
+      const match = String(download.url || '').match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\//)
+      if (!match) errors.push(`site.json download ${download.id} is not a GitHub release asset URL`)
+      else {
+        if (match[1].toLowerCase() !== expectedRepo.toLowerCase()) errors.push(`site.json download ${download.id} points at ${match[1]}, expected ${expectedRepo}`)
+        tags.add(match[2])
+      }
+    }
+    if (tags.size > 1) errors.push(`site.json downloads resolve to multiple release tags: ${[...tags].join(', ')}`)
+  }
   if (!Array.isArray(site.pages) || site.pages.length !== htmlFiles.length - 1) errors.push('site.json pages do not match indexable pages')
   if (Array.isArray(site.pages) && site.pages.some((page) => /\.html(?:$|[?#])/.test(page.url || ''))) errors.push('site.json page URLs should be clean, not .html')
   if (!site.resources?.llmsTxt || !site.resources?.securityTxt) errors.push('site.json resources incomplete')

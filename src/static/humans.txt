@@ -4,7 +4,7 @@ Git history, mapped clearly.
 Open-source, local-first visual Git workbench for Windows and Linux.
 
 Site: https://atlesgit.rajatmalik.dev
-Source: https://github.com/malikrajat/AtlasGit
+Source: https://github.com/malikrajat/atlasgit
 Developer: Rajat Malik - https://rajatmalik.dev
 Contact: contact@rajatmalik.dev
 For LLMs and agents: https://atlesgit.rajatmalik.dev/llms.txt

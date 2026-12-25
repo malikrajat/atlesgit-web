@@ -13,15 +13,17 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { htmlToMarkdown } from './scripts/markdown.mjs'
+import { loadLatestRelease } from './scripts/release.mjs'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const SRC = path.join(ROOT, 'src')
 const DIST = path.join(ROOT, 'dist')
 const config = JSON.parse(await readFile(path.join(ROOT, 'site.config.json'), 'utf8'))
-const release = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
+const releaseConfig = JSON.parse(await readFile(path.join(ROOT, 'release.json'), 'utf8'))
+const release = await loadLatestRelease({ root: ROOT, config, releaseConfig })
 
 if (!Array.isArray(release.assets) || !release.assets.length) {
-  throw new Error('release.json is missing release assets.')
+  throw new Error('release.json is missing release asset definitions.')
 }
 
 const siteOrigin = config.siteUrl.replace(/\/$/, '')

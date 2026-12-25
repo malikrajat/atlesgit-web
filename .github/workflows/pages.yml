@@ -3,7 +3,12 @@ name: Deploy website to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Refresh the site so new GitHub releases update download links automatically.
+    - cron: '*/15 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [release-published]
 
 permissions:
   contents: read
@@ -17,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

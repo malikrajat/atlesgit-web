@@ -1,5 +1,5 @@
 {
-  "$comment": "Central configuration for the AtlasGit website. Every canonical, sitemap entry, Open Graph tag, CNAME and JSON-LD block is generated from this file and release.json.",
+  "$comment": "Central configuration for the AtlasGit website. Every canonical, sitemap entry, Open Graph tag, CNAME and JSON-LD block is generated from this file and the latest GitHub release resolved from release.json.",
   "siteUrl": "https://atlesgit.rajatmalik.dev",
   "siteName": "AtlasGit",
   "productName": "AtlasGit",
@@ -8,8 +8,8 @@
   "shortDescription": "Open-source, local-first visual Git desktop workbench. Git history, mapped clearly — zero AtlasGit telemetry, no account.",
   "themeColor": "#07100e",
   "contactEmail": "contact@rajatmalik.dev",
-  "githubUrl": "https://github.com/malikrajat/AtlasGit",
-  "githubReleasesUrl": "https://github.com/malikrajat/AtlasGit/releases/latest",
+  "githubUrl": "https://github.com/malikrajat/atlasgit",
+  "githubReleasesUrl": "https://github.com/malikrajat/atlasgit/releases/latest",
   "portfolioUrl": "https://rajatmalik.dev/",
   "linkedinUrl": "https://www.linkedin.com/in/errajatmalik/",
   "developerName": "Rajat Malik",

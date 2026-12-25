@@ -50,7 +50,7 @@ npm run qa         # OPTIONAL: full Playwright visual + interaction QA (needs pl
 ```text
 build.mjs                  # zero-dependency static site generator + LLM/agent/SEO files
 site.config.json           # site URL, name, tagline, social links, contact email, theme, OG image
-release.json               # single source of truth for release date, assets, sizes and checksums
+release.json               # platform asset match patterns + display metadata, resolved against the latest GitHub release
 AGENTS.md                  # guide for coding agents working on this repo
 THIRD_PARTY_NOTICES.md     # fonts, services and third-party notices
 src/
@@ -72,6 +72,7 @@ scripts/
   guard.mjs                # shared copy guard (banned names, legacy wording, absolute privacy claims)
   check.mjs                # static site verification (links, anchors, images, JSON-LD, sitemap, LLM files, copy guard)
   markdown.mjs             # dependency-free HTML → Markdown converter for page mirrors
+  release.mjs              # resolves the latest GitHub release and matches every platform asset
   media.mjs                # optional generator for OG cards + 800w screenshot variants
   qa.mjs                   # Playwright QA: desktop/mobile pages + interactions
 tests/build.test.mjs       # node:test regression suite
@@ -106,12 +107,15 @@ All new text endpoints get explicit `Content-Type` and cache headers in `src/sta
 
 ### Release and downloads
 
-Edit `release.json`, then run `npm run build`. Release date, asset links, sizes and checksums flow automatically into:
+Release links are discovered automatically — never hardcode release URLs, versions, sizes or checksums. `release.json` only defines the GitHub repository, editorial notes and one filename pattern plus display metadata per platform. Every build runs `scripts/release.mjs`, which:
 
-- header download menu, download page cards and checksum copy buttons
-- structured data, `latest.json`, `site.json`, `llms.txt`, `feed.xml`, `feed.json`, sitemap and `og:url` metadata via site config
+1. Queries the latest published GitHub release for `malikrajat/atlasgit` via the GitHub API (uses `GITHUB_TOKEN` when available) with the public GitHub release pages as a fallback and `.cache/latest-release.json` as a last-known offline fallback.
+2. Matches each configured platform by its filename pattern in `release.json`.
+3. Derives the live download URL, size, byte count, SHA-256 digest, publish date and release page URL for every matched asset.
 
-The site intentionally shows no release numbers or build labels in visible copy or page metadata. Keep visible copy and page front matter release-neutral. `release.json` currently carries four assets: the Windows x64 NSIS installer (locally packaged; keep URL, size, bytes and SHA-256 in sync with the published installer) and three Linux x64 packages (AppImage, DEB, RPM) built by CI. macOS is not offered and must not be added back until the project actually ships and signs a macOS build. Publish the GitHub Release with matching assets before going live so download links resolve.
+Those values flow automatically into the header download menu, download page cards and checksum blocks, structured data, `latest.json`, `site.json`, `llms.txt`, `feed.xml`, `feed.json`, sitemap and page metadata. To support a new file format, add a pattern entry to `release.json`; existing platforms need no edits for future releases. If a configured platform asset is missing from the latest release, the build fails and the previous deployment stays live.
+
+The site intentionally shows no release numbers or build labels in visible copy or page metadata. Keep visible copy and page front matter release-neutral. The current platform set is the Windows x64 NSIS installer plus Linux x64 AppImage, DEB and RPM packages. macOS is not offered and must not be added back until the project actually ships and signs a macOS build. The GitHub Pages workflow rebuilds every 15 minutes and can also be dispatched manually or via a `release-published` repository dispatch event; configure a scheduled build/deploy hook on other hosts if they do not rebuild automatically.
 
 ### Pages, navigation and metadata
 
@@ -168,7 +172,7 @@ The build output in `dist/` is static and needs no server runtime.
 
 ### GitHub Pages (included workflow)
 
-`.github/workflows/pages.yml` builds and deploys on pushes to `main`. In the repository settings set **Pages → Build and deployment → GitHub Actions**, add the custom domain `atlesgit.rajatmalik.dev`, and point DNS at GitHub Pages (`CNAME` is generated in `dist/`). Add a DNS `CNAME` record for `atlesgit` to `malikrajat.github.io`.
+`.github/workflows/pages.yml` builds and deploys on pushes to `main`, on a 15-minute schedule (so new GitHub releases update all download links automatically), and on manual or `release-published` repository dispatch. In the repository settings set **Pages → Build and deployment → GitHub Actions**, add the custom domain `atlesgit.rajatmalik.dev`, and point DNS at GitHub Pages (`CNAME` is generated in `dist/`). Add a DNS `CNAME` record for `atlesgit` to `malikrajat.github.io`.
 
 ### Netlify / Cloudflare Pages / Vercel
 
