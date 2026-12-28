@@ -282,6 +282,20 @@ section[id],
   background: rgba(255, 255, 255, 0.085);
   border-color: rgba(119, 242, 213, 0.42);
 }
+.btn-sponsor {
+  background: rgba(234, 74, 170, 0.14);
+  border-color: rgba(234, 74, 170, 0.48);
+  color: #ffd9ee;
+}
+.btn-sponsor:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  background: rgba(234, 74, 170, 0.24);
+  border-color: #ea4aaa;
+}
+.btn-sponsor svg {
+  color: #ea4aaa;
+}
 .btn-quiet {
   background: transparent;
   border-color: transparent;
@@ -4169,6 +4183,29 @@ html[data-motion="off"] .motion-pill__play {
   color: var(--aqua-bright);
   border-color: rgba(68, 232, 194, 0.35);
   background: rgba(68, 232, 194, 0.08);
+}
+.footer-sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid rgba(234, 74, 170, 0.42);
+  border-radius: 999px;
+  background: rgba(234, 74, 170, 0.12);
+  color: #ffd9ee;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.footer-sponsor svg {
+  flex: none;
+  color: #ea4aaa;
+}
+.footer-sponsor:hover {
+  color: #ffffff;
+  border-color: #ea4aaa;
+  background: rgba(234, 74, 170, 0.22);
 }
 .footer-col h2 {
   margin: 0 0 0.85rem;

@@ -93,6 +93,7 @@ const tokens = {
   RELEASE_NOTES: release.notes,
   RELEASE_REPOSITORY: release.repository,
   GITHUB_URL: config.githubUrl,
+  SPONSOR_URL: config.sponsorUrl,
   PORTFOLIO_URL: config.portfolioUrl,
   LINKEDIN_URL: config.linkedinUrl,
   CONTACT_EMAIL: config.contactEmail,
@@ -668,6 +669,7 @@ const siteFacts = {
   license: { name: config.license, url: 'https://opensource.org/license/mit' },
   repository: config.githubUrl,
   releases: config.githubReleasesUrl,
+  sponsor: config.sponsorUrl,
   contact: config.contactEmail,
   developer: { name: config.developerName, url: config.portfolioUrl, linkedin: config.linkedinUrl },
   lastUpdated: CONTENT_UPDATED,
@@ -764,6 +766,7 @@ AtlasGit is built with Tauri 2, Rust, React and SQLite. It executes real Git CLI
 - Platforms: the Windows 10/11 x64 installer is packaged locally. Linux x64 packages (AppImage, DEB, RPM) are fresh CI builds produced by the repository's GitHub Actions release workflow. macOS is not currently available (the single developer has no Apple hardware or notarization setup).
 - Signing: builds are not yet commercially code-signed; verify SHA-256 checksums from the GitHub release before running an installer.
 - Source: ${config.githubUrl}
+- Sponsor: ${config.sponsorUrl}
 - Website: ${siteOrigin}/
 - Contact: ${config.contactEmail}
 
